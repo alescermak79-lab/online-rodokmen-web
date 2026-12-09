@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=20261124a">
+<link rel="stylesheet" href="styl.css?v=20261209a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -177,6 +177,8 @@
       <legend>Kam poslat náhled</legend>
       <label for="jmeno">Jméno a příjmení</label><input id="jmeno" type="text" name="jmeno" required autocomplete="name" maxlength="120">
       <label for="email">E-mail (sem pošleme náhled)</label><input id="email" type="email" name="email" required autocomplete="email" maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Zadejte celou e-mailovou adresu včetně domény, např. jana.novakova@seznam.cz">
+      <label for="telefon">Mobilní telefon (nepovinné)</label><input id="telefon" type="tel" name="telefon" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+420 777 123 456" aria-describedby="telefonHint">
+      <p class="hint" id="telefonHint">Využijeme ho jen, kdyby bylo potřeba něco rychle upřesnit. Hlavní komunikace běží e-mailem.</p>
     </fieldset>
     <fieldset>
       <legend>Poznámka</legend>
@@ -336,13 +338,13 @@ document.getElementById('pridat').onclick=()=>{pridej(VZTAHY[4]);uloz();start();
 
 // Rozepsaný formulář si prohlížeč pamatuje (localStorage, jen v tomto zařízení). Fotky ani souhlasy se neukládají.
 const KLIC='rodokmen-podklady',F=document.getElementById('f');
-function sber(){return{jmeno:F.jmeno.value,email:F.email.value,poznamka:F.poznamka.value,osoby:[...document.querySelectorAll('#osoby .osoba')].map(d=>{const o={};d.querySelectorAll('[data-pole]').forEach(el=>o[el.dataset.pole]=el.type==='checkbox'?el.checked:el.value);return o;}),cas:Date.now()};}
-function prazdny(s){return !s.jmeno&&!s.email&&!s.poznamka&&s.osoby.every(o=>!o.jmeno&&!o.prijmeni&&!o.rok&&!o.misto&&!o.otec&&!o.matka&&!o.snatek&&!o.povolani);}
+function sber(){return{jmeno:F.jmeno.value,email:F.email.value,telefon:F.telefon.value,poznamka:F.poznamka.value,osoby:[...document.querySelectorAll('#osoby .osoba')].map(d=>{const o={};d.querySelectorAll('[data-pole]').forEach(el=>o[el.dataset.pole]=el.type==='checkbox'?el.checked:el.value);return o;}),cas:Date.now()};}
+function prazdny(s){return !s.jmeno&&!s.email&&!s.telefon&&!s.poznamka&&s.osoby.every(o=>!o.jmeno&&!o.prijmeni&&!o.rok&&!o.misto&&!o.otec&&!o.matka&&!o.snatek&&!o.povolani);}
 let t;function uloz(){clearTimeout(t);t=setTimeout(()=>{try{const s=sber();if(prazdny(s))localStorage.removeItem(KLIC);else localStorage.setItem(KLIC,JSON.stringify(s));}catch(e){}},250);}
 function smazKoncept(){try{localStorage.removeItem(KLIC)}catch(e){}}
 let koncept=null;try{koncept=JSON.parse(localStorage.getItem(KLIC)||'null');}catch(e){}
 if(koncept&&Array.isArray(koncept.osoby)&&!prazdny(koncept)){
- F.jmeno.value=koncept.jmeno||'';F.email.value=koncept.email||'';F.poznamka.value=koncept.poznamka||'';
+ F.jmeno.value=koncept.jmeno||'';F.email.value=koncept.email||'';F.telefon.value=koncept.telefon||'';F.poznamka.value=koncept.poznamka||'';
  (koncept.osoby.length?koncept.osoby:[{vztah:VZTAHY[4]}]).forEach(o=>pridej(o.vztah,o));
  document.getElementById('obnoveno').hidden=false;
 }else{pridej(VZTAHY[4]);}
@@ -390,26 +392,29 @@ function rezim(dotaz){document.getElementById('rezim').value=dotaz?'dotaz':'obje
  document.getElementById('dotazInfo').hidden=!dotaz;document.getElementById('odeslat').textContent=dotaz?'Poradit mi zdarma':'Získat náhled rodokmenu zdarma';
  F._next.value='https://online-rodokmen.cz/dekujeme.html'+(dotaz?'?dotaz=1':'');
  document.querySelectorAll('#osoby [data-pole=prijmeni]').forEach(el=>el.required=!dotaz);}
+const telOk=v=>{const c=v.replace(/[\s().-]/g,'');return /^(\+|00)?\d{9,15}$/.test(c);};
 const jeDotaz=()=>document.getElementById('rezim').value==='dotaz';
 document.getElementById('poradit').onclick=()=>{for(const el of F.querySelectorAll('input[type=text]'))el.value=el.value.replace(/\s+/g,' ').trim();udal('formular:dotaz',{});rezim(true);udal('formular:hotovo',{n:1});jdi(2);};
 document.getElementById('dal').onclick=()=>{rezim(false);for(const el of F.querySelectorAll('input[type=text]'))el.value=el.value.replace(/\s+/g,' ').trim();if(krok1ok()){udal('formular:hotovo',{n:1});jdi(2);}};
 document.getElementById('zpet').onclick=()=>{if(history.state&&history.state.krok===2)history.back();else jdi(1,true);};
 window.addEventListener('popstate',()=>{if(!K2.hidden){jdi(1,true);setTimeout(()=>document.getElementById('dal').focus({preventScroll:true}),350);}});
 // Kontrola po opuštění pole (ne při psaní) + zelená fajfka u správně vyplněného
-F.addEventListener('focusout',e=>{const el=e.target;if(!el.matches||!el.matches('#email,#jmeno,[data-pole=prijmeni],[data-pole=rok]'))return;
+F.addEventListener('focusout',e=>{const el=e.target;if(!el.matches||!el.matches('#email,#telefon,#jmeno,[data-pole=prijmeni],[data-pole=rok]'))return;
  const v=el.value.trim();let msg='';
  if(el.id==='email'&&v&&!el.checkValidity())msg='Zadejte celou adresu včetně domény, např. jana.novakova@seznam.cz';
+ else if(el.id==='telefon'&&v&&!telOk(v))msg='Zadejte telefon včetně předvolby nebo devíti číslic, např. +420 777 123 456.';
  else if(el.id==='jmeno'&&v&&v.length<3)msg='Napište prosím celé jméno a příjmení.';
  else if(false)msg='Rok napište čtyřmi číslicemi, klidně přibližně (např. „asi 1905“).';
  let c=el.parentNode.querySelector('.inl');if(msg){if(!c){c=document.createElement('p');c.className='chyba inl';c.id='chyba-'+(el.id||el.name);c.setAttribute('aria-live','polite');el.after(c);}c.textContent=msg;el.setAttribute('aria-describedby',c.id);el.setAttribute('aria-invalid','true');el.classList.remove('dobre');}
- else{if(c)c.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');el.classList.toggle('dobre',!!v&&(el.id!=='email'||el.checkValidity()));}});
+ else{if(c)c.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');el.classList.toggle('dobre',!!v&&(el.id!=='email'||el.checkValidity())&&(el.id!=='telefon'||telOk(v)));}});
 F.addEventListener('input',e=>{const c=e.target.parentNode&&e.target.parentNode.querySelector&&e.target.parentNode.querySelector('.inl');if(c){c.remove();}e.target.classList&&e.target.classList.remove('dobre');});
 document.getElementById('f').addEventListener('submit',e=>{const stav=document.getElementById('stav');
  if(K2.hidden){e.preventDefault();document.getElementById('dal').click();return;}
- for(const el of F.querySelectorAll('input[type=text],input[type=email]'))el.value=el.value.replace(/\s+/g,' ').trim();
+ for(const el of F.querySelectorAll('input[type=text],input[type=email],input[type=tel]'))el.value=el.value.replace(/\s+/g,' ').trim();
  for(const el of F.querySelectorAll('textarea'))el.value=el.value.trim();
  const chyba=(el,msg)=>{e.preventDefault();el.setCustomValidity(msg);el.addEventListener('input',()=>el.setCustomValidity(''),{once:true});F.reportValidity();};
  if(F.jmeno.value.length<3){chyba(F.jmeno,'Napište prosím celé jméno a příjmení.');return;}
+ if(F.telefon.value&&!telOk(F.telefon.value)){chyba(F.telefon,'Zadejte telefon včetně předvolby nebo devíti číslic, např. +420 777 123 456, nebo pole nechte prázdné.');return;}
  if(!jeDotaz())for(const d of document.querySelectorAll('#osoby .osoba')){const j=d.querySelector('[data-pole=jmeno]'),pr=d.querySelector('[data-pole=prijmeni]'),nz=d.querySelector('[data-pole=jmeno_nezname]'),rk=d.querySelector('[data-pole=rok]');if(pr.value.length<2){chyba(pr,'Napište prosím příjmení osoby, nebo ji křížkem odeberte.');return;}if(!soubory.length&&!nz.checked&&j.value.length<2){chyba(j,'Napište křestní jméno, nebo zaškrtněte „Křestní jméno neznám“.');return;}if(rokZ(rk.value).chyba){chyba(rk,'Rok napište čtyřmi číslicemi, klidně přibližně (např. „asi 1905“).');return;}}
  if(!jeDotaz()&&!start()){e.preventDefault();const s=document.getElementById('start');s.scrollIntoView({behavior:'smooth',block:'center'});s.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:500});stav.innerHTML='<span style="color:#b0432c">Zatím nemáme kde začít hledat – přiložte prosím rodný či oddací list, nebo doplňte údaje podle rámečku výše. Bez toho bychom vám museli psát o doplnění.</span>';return;}
  stav.textContent='';const inp=document.getElementById('fotky');if(soubory.length){const dt=new DataTransfer();soubory.forEach(x=>dt.items.add(x));inp.files=dt.files;inp.name='doklad';}
