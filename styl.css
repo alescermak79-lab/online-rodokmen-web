@@ -211,3 +211,11 @@ section.alt{padding:40px 32px;border:1px solid var(--line);border-radius:18px;ma
 
 .unik{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0 4px;font-size:14px;color:var(--muted)}.unik .btn{padding:8px 14px;font-size:14px}
 .dotaz-info{background:var(--accbg);border:1px solid #bcd9c9;border-radius:12px;padding:12px 14px;font-size:15px;color:#1f4f3d}
+
+/* Fotka dokladu: nenápadnější blok pod údaji o rodině */
+.foto-mala{margin-top:8px}
+.foto-mala legend{font-size:17px}
+.foto-mala .files{padding:12px;text-align:left;border-width:1px}
+.foto-mala .files .hint{margin:0 0 8px;max-width:none}
+.foto-mala .files label.vyber{min-height:40px;padding:0 16px;font-size:14px}
+.foto-mala .files .hint.mini{margin-top:6px}

@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261209a">
+<link rel="stylesheet" href="styl.css?v=20261216a">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -139,20 +139,10 @@
     <ol class="postup" id="postup" aria-label="Postup vyplnění"><li class="akt" data-k="1"><b>1</b> Co o rodině víte</li><li data-k="2"><b>2</b> Kam poslat náhled</li></ol>
     <div class="krok" id="krok1" data-krok="1">
     <fieldset>
-      <legend>Fotka dokladu nebo hrobu <span class="tag">nejjistější cesta</span></legend>
-      <div class="files">
-        <label class="vyber" for="fotky">Vybrat fotky nebo PDF</label>
-        <input type="file" id="fotky" accept="image/*,.pdf,application/pdf" multiple>
-        <p class="hint"><b>Rodný, křestní nebo oddací list nahradí většinu polí níže.</b> Pomůže i fotka hrobu se jmény a daty nebo úmrtní oznámení.</p>
-        <p class="hint mini">JPG, PNG, HEIC nebo PDF do 10&nbsp;MB · rodná&nbsp;čísla&nbsp;zakryjte</p>
-        <div id="seznamFotek"></div>
-      </div>
-    </fieldset>
-    <fieldset>
       <legend>Co o rodině víte</legend>
       <p class="hint"><b>Od koho začneme?</b> Matriky na internetu končí zhruba rokem 1910. Stačí jedno z toho:</p>
       <ol class="cesty">
-        <li><b>fotka</b> rodného, křestního nebo oddacího listu či hrobu s daty (výše, nejrychlejší),</li>
+        <li><b>fotka</b> rodného, křestního nebo oddacího listu či hrobu s daty (přidáte níže),</li>
         <li><b>předek narozený do roku 1910</b> – jméno, přibližný rok a obec,</li>
         <li><b>prarodič narozený 1911–1930</b> – jména jeho rodičů a kde se brali.</li>
       </ol>
@@ -168,7 +158,17 @@
       <div class="start" id="start" aria-live="polite"><span class="ik">?</span><span class="tx">Zatím nemáme kde začít: přiložte doklad, nebo doplňte u některé osoby rok a obec narození.</span></div>
       <div class="unik" id="unik" hidden><span>Víc toho nevíte?</span> <button type="button" class="btn sec" id="poradit">Poraďte mi zdarma, jak údaje zjistit</button></div>
       <button type="button" class="btn sec" id="pridat">+ Přidat dalšího předka a zvýšit šanci</button>
-      <p class="hint">Každý další předek s rokem a obcí narození je další cesta, kudy můžeme v matrikách začít – třeba rodiče výše uvedené osoby nebo předek z druhé strany rodiny.</p>
+      <p class="hint">Každý další předek s rokem a obcí narození je další cesta, kudy můžeme v matrikách začít – třeba rodiče osoby uvedené výše nebo předek z druhé strany rodiny.</p>
+    </fieldset>
+    <fieldset class="foto-mala">
+      <legend>Máte fotku rodného listu nebo hrobu?</legend>
+      <div class="files">
+        <p class="hint"><b>Skvělé, podle ní něco najdeme.</b> Rodný, křestní či oddací list nebo hrob s daty nahradí většinu polí výše.</p>
+        <label class="vyber" for="fotky">Přidat fotku nebo PDF</label>
+        <input type="file" id="fotky" accept="image/*,.pdf,application/pdf" multiple>
+        <p class="hint mini">JPG, PNG, HEIC nebo PDF do 10&nbsp;MB · rodná&nbsp;čísla&nbsp;zakryjte</p>
+        <div id="seznamFotek"></div>
+      </div>
     </fieldset>
     <div class="dal-blok"><button type="button" class="btn dal" id="dal">Pokračovat: kam poslat náhled <span aria-hidden="true">→</span></button>
     <p class="mikro">Krok 1 ze 2</p></div>
