@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261217a">
+<link rel="stylesheet" href="styl.css?v=20261217b">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -428,24 +428,27 @@ document.getElementById('f').addEventListener('submit',e=>{const stav=document.g
 // Úvodní ukázka: kamera plynule přejíždí mezi celým stromem a jednotlivými předky.
 (function(){
 const svg=document.getElementById('strom');if(!svg)return;
-const W=+svg.dataset.w,H=+svg.dataset.h,POMER=W/H,CELY=[0,0,W,H];
+const W=+svg.dataset.w,H=+svg.dataset.h,CELY=[0,0,W,H];
+const mobil=()=>matchMedia('(max-width:600px)').matches,MW=300; // na mobilu: čtvercové okno a velký přiblížený výřez, celý strom by byl nečitelný
 const klidny=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function cil(id,sirka){const g=document.getElementById('k-'+id);const m=/translate\((\d+) (\d+)\)/.exec(g.getAttribute('transform'));const cx=+m[1]+100,cy=+m[2]+29;const w=sirka,h=w/POMER;const x=Math.max(0,Math.min(W-w,cx-w/2)),y=Math.max(0,Math.min(H-h,cy-h/2));return[x,y,w,h];}
+function cil(id,sirka){const g=document.getElementById('k-'+id);const m=/translate\((\d+) (\d+)\)/.exec(g.getAttribute('transform'));const cx=+m[1]+100,cy=+m[2]+29;const wr=svg.parentElement,pomer=(wr.clientWidth&&wr.clientHeight)?wr.clientWidth/wr.clientHeight:W/H,w=sirka,h=w/pomer;const x=Math.max(0,Math.min(W-w,cx-w/2)),y=Math.max(0,Math.min(H-h,cy-h/2));return[x,y,w,h];}
 // [viewBox, délka přejezdu ms, výdrž ms, zvýrazněná karta]
 const KROKY=[[CELY,0,2600,null],[()=>cil('jiri',360),2200,3000,'jiri'],[CELY,1800,1600,null],[()=>cil('alzb',360),2200,2800,'alzb'],[CELY,1800,1600,null],[()=>cil('pilar',380),2200,2800,'pilar'],[CELY,1800,1600,null],[()=>cil('marie',380),2000,2400,'marie']];
+const KM=[[()=>cil('jiri',MW),0,2800,'jiri'],[()=>cil('alzb',MW),2200,2800,'alzb'],[()=>cil('pilar',MW),2200,2800,'pilar'],[()=>cil('marie',MW),2200,2800,'marie']];
+const kroky=()=>mobil()?KM:KROKY,pocatek=()=>mobil()?cil('jiri',MW):CELY;
 const box=b=>svg.setAttribute('viewBox',b.map(v=>v.toFixed(1)).join(' '));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let i=0,od=CELY,start=null,faze='prejezd',bezi=!klidny,rucne=false,viditelny=true,hover=false,raf=0,pozastavenoOd=null;
 function aktiv(id){document.querySelectorAll('.strom .karta.aktivni').forEach(e=>e.classList.remove('aktivni'));if(id)document.getElementById('k-'+id).classList.add('aktivni');}
-function krok(ts){raf=0;if(!(bezi&&viditelny&&!hover)){pozastavenoOd=pozastavenoOd||ts;return;}
+function krok(ts){raf=0;const K=kroky();if(i>=K.length)i=0;if(!(bezi&&viditelny&&!hover)){pozastavenoOd=pozastavenoOd||ts;return;}
  if(pozastavenoOd){start+= ts-pozastavenoOd;pozastavenoOd=null;}
- const k=KROKY[i],do_=typeof k[0]==='function'?k[0]():k[0];if(start===null)start=ts;const t=ts-start;
+ const k=K[i],do_=typeof k[0]==='function'?k[0]():k[0];if(start===null)start=ts;const t=ts-start;
  if(faze==='prejezd'){const p=k[1]?Math.min(1,t/k[1]):1,e=ease(p);box(od.map((v,j)=>v+(do_[j]-v)*e));if(p>=1){faze='vydrz';start=ts;aktiv(k[3]);}}
- else if(t>=k[2]){od=do_;i=(i+1)%KROKY.length;faze='prejezd';start=ts;aktiv(null);}
+ else if(t>=k[2]){od=do_;i=(i+1)%K.length;faze='prejezd';start=ts;aktiv(null);}
  raf=requestAnimationFrame(krok);}
 function spust(){if(!raf&&bezi&&viditelny&&!hover)raf=requestAnimationFrame(krok);}
 const wrap=svg.parentElement,tl=document.getElementById('stromStop');
-if(klidny){box(CELY);tl.textContent='▶';tl.setAttribute('aria-pressed','true');tl.title='Spustit animaci';}  // omezený pohyb: strom stojí, ale jde ručně spustit
+if(klidny){box(pocatek());tl.textContent='▶';tl.setAttribute('aria-pressed','true');tl.title='Spustit animaci';}  // omezený pohyb: strom stojí, ale jde ručně spustit
 wrap.addEventListener('mouseenter',()=>{hover=true;});wrap.addEventListener('mouseleave',()=>{hover=false;spust();});
 // Dotyk strom krátce pozastaví; pauza se vždy sama zruší (i při touchcancel při scrollování stránky), jinak by animace zůstala viset.
 let tTimer=0;const dotykKonec=ms=>{clearTimeout(tTimer);tTimer=setTimeout(()=>{hover=false;spust();},ms);};
@@ -454,7 +457,8 @@ wrap.addEventListener('touchend',()=>dotykKonec(1500),{passive:true});wrap.addEv
 tl.onclick=()=>{bezi=!bezi;tl.textContent=bezi?'⏸':'▶';tl.setAttribute('aria-pressed',String(!bezi));tl.title=bezi?'Zastavit animaci':'Spustit animaci';hover=false;spust();};
 if('IntersectionObserver'in window){new IntersectionObserver(es=>{viditelny=es[0].isIntersecting;spust();},{threshold:.1}).observe(wrap);}
 document.addEventListener('visibilitychange',()=>{viditelny=!document.hidden;spust();});
-box(CELY);spust();
+od=pocatek();box(od);spust();
+addEventListener('resize',()=>{if(!bezi||!raf){box(pocatek());od=pocatek();i=0;start=null;faze='prejezd';}});
 })();
 </script>
 <a class="sticky" id="sticky" href="#objednat" data-ev="cta-sticky" hidden>Získat náhled zdarma</a>
