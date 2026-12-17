@@ -34,7 +34,7 @@ nav a:hover{color:var(--ink)}
 .strom .karta.aktivni rect:first-child{stroke:var(--acc2);stroke-width:1.5}
 .stromstop{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,248,.9);color:var(--ink);cursor:pointer;font-size:13px;line-height:1;padding:0}
 .stromstop:hover{background:#fff}
-@media(prefers-reduced-motion:reduce){.stromstop{display:none}}
+
 section{padding:44px 0}
 section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}

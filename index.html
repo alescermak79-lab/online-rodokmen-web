@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261216a">
+<link rel="stylesheet" href="styl.css?v=20261217a">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -445,9 +445,12 @@ function krok(ts){raf=0;if(!(bezi&&viditelny&&!hover)){pozastavenoOd=pozastaveno
  raf=requestAnimationFrame(krok);}
 function spust(){if(!raf&&bezi&&viditelny&&!hover)raf=requestAnimationFrame(krok);}
 const wrap=svg.parentElement,tl=document.getElementById('stromStop');
-if(klidny){box(CELY);tl.hidden=true;return;}
+if(klidny){box(CELY);tl.textContent='▶';tl.setAttribute('aria-pressed','true');tl.title='Spustit animaci';}  // omezený pohyb: strom stojí, ale jde ručně spustit
 wrap.addEventListener('mouseenter',()=>{hover=true;});wrap.addEventListener('mouseleave',()=>{hover=false;spust();});
-wrap.addEventListener('touchstart',()=>{hover=true;},{passive:true});wrap.addEventListener('touchend',()=>{setTimeout(()=>{hover=false;spust();},1500);},{passive:true});
+// Dotyk strom krátce pozastaví; pauza se vždy sama zruší (i při touchcancel při scrollování stránky), jinak by animace zůstala viset.
+let tTimer=0;const dotykKonec=ms=>{clearTimeout(tTimer);tTimer=setTimeout(()=>{hover=false;spust();},ms);};
+wrap.addEventListener('touchstart',()=>{hover=true;dotykKonec(4000);},{passive:true});
+wrap.addEventListener('touchend',()=>dotykKonec(1500),{passive:true});wrap.addEventListener('touchcancel',()=>dotykKonec(300),{passive:true});
 tl.onclick=()=>{bezi=!bezi;tl.textContent=bezi?'⏸':'▶';tl.setAttribute('aria-pressed',String(!bezi));tl.title=bezi?'Zastavit animaci':'Spustit animaci';hover=false;spust();};
 if('IntersectionObserver'in window){new IntersectionObserver(es=>{viditelny=es[0].isIntersecting;spust();},{threshold:.1}).observe(wrap);}
 document.addEventListener('visibilitychange',()=>{viditelny=!document.hidden;spust();});
