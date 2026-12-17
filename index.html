@@ -131,6 +131,7 @@
   <form id="f" action="https://formsubmit.co/c57251e2c1cb40dd3d4b70d83e8e1789" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="_subject" id="predmet" value="Nová zakázka">
     <input type="hidden" name="rezim" id="rezim" value="objednavka">
+    <input type="hidden" name="brzda" id="brzdaPole" value="">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_next" value="https://online-rodokmen.cz/dekujeme.html">
@@ -157,7 +158,7 @@
       <div id="osoby"></div>
       <div class="start" id="start" aria-live="polite"><span class="ik">?</span><span class="tx">Zatím nemáme kde začít: přiložte doklad, nebo doplňte u některé osoby rok a obec narození.</span></div>
       <div class="unik" id="unik" hidden><span>Víc toho nevíte?</span> <button type="button" class="btn sec" id="poradit">Poraďte mi zdarma, jak údaje zjistit</button></div>
-      <button type="button" class="btn sec" id="pridat">+ Přidat dalšího předka a zvýšit šanci</button>
+      <button type="button" class="btn sec" id="pridat">+ Přidat dalšího předka</button>
       <p class="hint">Každý další předek s rokem a obcí narození je další cesta, kudy můžeme v matrikách začít – třeba rodiče osoby uvedené výše nebo předek z druhé strany rodiny.</p>
     </fieldset>
     <fieldset class="foto-mala">
@@ -170,6 +171,12 @@
         <div id="seznamFotek"></div>
       </div>
     </fieldset>
+    <div class="brzda" id="brzda" role="alert" hidden>
+      <b>S těmito údaji předka nejspíš nenajdeme.</b>
+      <p>Zkuste se v rodině zeptat na:</p>
+      <ul id="brzdaSeznam"></ul>
+      <div class="brzda-tl"><button type="button" class="btn" id="brzdaDoplnit">Doplnit údaje</button><button type="button" class="btn sec" id="brzdaDal">Pokračovat i tak</button></div>
+    </div>
     <div class="dal-blok"><button type="button" class="btn dal" id="dal">Pokračovat: kam poslat náhled <span aria-hidden="true">→</span></button>
     <p class="mikro">Krok 1 ze 2</p></div>
     </div>
@@ -258,7 +265,7 @@ function rokZ(s){s=(s||'').trim();if(!s)return{prazdny:true};const m=s.match(/(1
 // (c) osoba narozená 1911–1930 se jmény obou rodičů a obcí (narození nebo sňatku rodičů) – hledá se přes sňatek rodičů.
 function start(){const box=document.getElementById('start');if(!box)return;let kotva=false,pres=false,mladi=0;
  for(const d of document.querySelectorAll('#osoby .osoba')){const v=p=>d.querySelector(`[data-pole=${p}]`).value.trim();const r=rokZ(v('rok')),m=v('misto'),rod=d.querySelector('.rodice');let ch=d.querySelector(':scope > .chyba:not(.inl):not(.chyba2)');
-  const mlada=!!(r.rok&&r.rok>HRANICE);rod.hidden=!(mlada&&r.rok<=HRANICE_RODICE)&&!v('otec')&&!v('matka')&&!v('snatek');
+  const mlada=!!(r.rok&&r.rok>HRANICE);rod.hidden=!(mlada&&r.rok<=HRANICE_RODICE)&&!v('otec')&&!v('matka')&&!v('snatek')&&!rod.dataset.otevreno;
   let txt='';if(r.budouci)txt='Rok narození je v budoucnosti – zkontrolujte ho prosím.';else if(r.chyba)txt='Rok nepoznáme – napište letopočet čtyřmi číslicemi, klidně přibližně (např. „asi 1905“).';
   else if(r.rok&&r.rok>HRANICE_RODICE)txt=`Narození po roce ${HRANICE_RODICE} je na hledání v matrikách příliš mladé. Přidejte prosím rodiče této osoby jako další osoby (jméno, rok a obec narození), nebo přiložte její rodný či oddací list.`;
   else if(CIZINA.test(m)||CIZINA.test(v('snatek')))txt='Archivy mimo Česko a Slovensko neprohledáváme. Přidejte prosím předka, který žil u nás (jméno, rok a obec narození), a do poznámky napište, odkud rodina přišla.';
@@ -278,35 +285,50 @@ function start(){const box=document.getElementById('start');if(!box)return;let k
  const ok=kotva||pres||doklad;const u=document.getElementById('unik');if(u)u.hidden=ok;sance();return ok;}
 // Ukazatel šance: orientační body za vyplněné údaje (stejná pravidla jako „Máme kde začít?“).
 // Bez místa, kde začít, zůstává v červené; strop 95, nikdy neslibujeme jistotu.
-const SANCE_POLE=[['jmeno','křestní jméno',()=>12],['prijmeni','příjmení',()=>10],['rok','rok narození',()=>18],['misto','obec narození',()=>20],['otec','jméno otce',m=>m?10:0],['matka','jméno matky',m=>m?10:0],['snatek','kde a kdy se rodiče brali',m=>m?15:0],];
+const SANCE_POLE=[['jmeno','křestní jméno'],['prijmeni','příjmení'],['rok','rok narození'],['misto','obec narození'],['otec','jméno otce'],['matka','jméno matky'],['snatek','kde a kdy se rodiče brali']];
 const SANCE_ZONY={red:['Zatím malá šance'],yellow:['Slušná šance – ještě něco přidejte'],green:['Velká šance, že předky najdeme']};
 const ROK_ASI=/asi|kolem|okolo|cca|\?|~|př/i;
 function sanceData(){return[...document.querySelectorAll('#osoby .osoba')].map(d=>{const o={el:d};d.querySelectorAll('[data-pole]').forEach(e=>o[e.dataset.pole]=e.type==='checkbox'?e.checked:e.value.trim());return o;});}
 const CIZINA=/(?:^|[^\p{L}])(rusko|ukrajina|polsko|německo|nemecko|maďarsko|madarsko|rumunsko|bulharsko|srbsko|chorvatsko|jugoslávie|jugoslavie|itálie|italie|francie|anglie|británie|britanie|bělorusko|belorusko|litva|lotyšsko|volyň|volyn|usa|kanada|argentina|brazílie|brazilie|austrálie|australie)(?!\p{L})/iu;
 const PRAHA_HOLA=/^praha\.?$/i;
 function ciziOsoba(o){return CIZINA.test(o.misto||'')||CIZINA.test(o.snatek||'');}
-function bodyOsoby(o){const r=rokZ(o.rok),mlada=!!(r.rok&&r.rok>HRANICE);let s=0;if(ciziOsoba(o))return 0;
- for(const[k,,b]of SANCE_POLE){const max=b(mlada);if(!max)continue;
-  if(k==='rok'){if(r.rok)s+=ROK_ASI.test(o.rok)?12:18;else if(bezRokuOk(o))s+=8;}else if(k==='jmeno'){if(o.jmeno&&!o.jmeno_nezname)s+=max;}else if(k==='misto'){if(o.misto&&!PRAHA_HOLA.test(o.misto))s+=max;}else if(o[k])s+=max;}
+const OKRES=/^(okres|okr\.?|kraj|okolí|okoli|oblast)(?!\p{L})/iu;
+// Body jedné osoby (pravidla schválená 17. 12. 2026): jméno 10, příjmení 10, rok přesný 15 / přibližný 8, obec 15 (jen okres/kraj/Praha bez čtvrti 5),
+// otec 10, matka 10, sňatek rodičů 10; „jiný příbuzný“ bez popisu v poznámce −15; narozená po 1925 bez rodičů strop 30.
+function bodyOsoby(o){if(ciziOsoba(o))return 0;const r=rokZ(o.rok);let s=0;
+ if(o.jmeno&&!o.jmeno_nezname)s+=10;if(o.prijmeni)s+=10;
+ if(r.rok)s+=ROK_ASI.test(o.rok)?8:15;
+ if(o.misto)s+=(PRAHA_HOLA.test(o.misto)||OKRES.test(o.misto))?5:15;
+ if(o.otec)s+=10;if(o.matka)s+=10;if(o.snatek)s+=10;
+ const pz=document.getElementById('pozn');if(o.vztah===VZTAHY[8]&&((pz&&pz.value)||'').trim().length<10)s-=15;
+ if(r.rok&&r.rok>1925&&!o.otec&&!o.matka)s=Math.min(s,30);
  if(r.rok&&r.rok>HRANICE_RODICE)s=Math.min(s,15);
- else if(mlada){if(!o.otec&&!o.matka)s=Math.min(s,30);else if(!(o.otec&&o.matka&&(o.misto||o.snatek)))s=Math.min(s,60);else s=Math.min(s,65);}
- return s;}
+ return Math.max(0,s);}
 function maStart(os,doklad){return doklad||os.some(o=>{const r=rokZ(o.rok);if(ciziOsoba(o))return false;return(r.rok&&r.rok<=HRANICE&&o.misto)||(o.misto&&bezRokuOk(o))||(r.rok>HRANICE&&r.rok<=HRANICE_RODICE&&o.otec&&o.matka&&(o.misto||o.snatek));});}
-function skore(os,doklad){if(!os.length)return doklad?40:0;const b=os.map(bodyOsoby),nej=Math.max(...b),ni=b.indexOf(nej);
- // každý další předek přidává průběžně s každým vyplněným polem: čtvrtina jeho bodů, max. 15 (bez roku a obce max. 8), celkem max. 25
- const dalsi=Math.min(25,os.reduce((a,o,i)=>a+(i===ni?0:Math.min(maStart([o],false)?15:8,Math.round(b[i]/4))),0));
- let s=nej+dalsi+(doklad?40:0);if(!maStart(os,doklad))s=Math.min(s,30);return Math.min(95,s);}
+// Šance = nejlepší osoba (počet osob ji nezvyšuje) + doklad 25; bez místa, kde začít, strop 30; rozsah 5–95.
+function skore(os,doklad){const b=os.length?Math.max(...os.map(bodyOsoby)):0;let v=b+(doklad?25:0);if(!maStart(os,doklad))v=Math.min(v,30);return Math.max(5,Math.min(95,v));}
+let sanceStav={ted:0,navrhy:[],o:null};
+function sanceAkce(p,o,ted){udal('formular:sance_navrh',{navrh:p.k==='_doklad'?'doklad':p.k,odhad:ted});
+ if(p.k==='_osoba')document.getElementById('pridat').click();
+ else if(p.k==='_doklad'){const v=document.querySelector('label.vyber');v.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('fotky').focus({preventScroll:true});}
+ else if(o)sanceFokus(o.el,p.k);}
 function sance(){const box=document.getElementById('sance');if(!box)return;const os=sanceData(),doklad=soubory.length>0,ted=skore(os,doklad);
  const bi=os.length?os.map(bodyOsoby).reduce((a,v,i,arr)=>v>arr[a]?i:a,0):-1,o=os[bi];
  const sim=(zmena)=>{const kopie=os.map((x,i)=>i===bi?Object.assign({},x,zmena):x);return skore(kopie,doklad)-ted;};
  const navrhy=[];
- if(o){const mlada=(rokZ(o.rok).rok||0)>HRANICE;
-  for(const[k,t,b]of SANCE_POLE){if(!b(mlada))continue;if(k==='jmeno'&&o.jmeno_nezname)continue;
-   let zmena={};if(k==='rok'){const r=rokZ(o.rok);if(r.rok&&!ROK_ASI.test(o.rok))continue;zmena.rok=String(r.rok||1900);}else if(k==='misto'&&PRAHA_HOLA.test(o.misto)){zmena.misto='Praha – x';}else{if(o[k])continue;zmena[k]='x';}
-   const z=sim(zmena);if(z>0)navrhy.push({k,t:k==='rok'&&o.rok?'přesný rok narození':k==='misto'&&o.misto?'čtvrť Prahy (např. Praha – Břevnov)':t,z});}}
- // Dalšího předka nabízíme, až je první osoba použitelná (nebo když jinak nejde začít: mladá osoba, cizina).
+ if(o){
+  for(const[k,t]of SANCE_POLE){if(k==='jmeno'&&o.jmeno_nezname)continue;let zmena={};
+   if(k==='rok'){const r=rokZ(o.rok);if(r.rok&&!ROK_ASI.test(o.rok))continue;zmena.rok=String(r.rok||1900);zmena.rok_nevim=false;}
+   else if(k==='misto'){if(o.misto&&!(PRAHA_HOLA.test(o.misto)||OKRES.test(o.misto)))continue;zmena.misto='Obec x';}
+   else{if(o[k])continue;zmena[k]='x';}
+   const z=sim(zmena);if(z>0)navrhy.push({k,t:k==='rok'&&o.rok?'přesný rok narození':k==='misto'&&o.misto?(PRAHA_HOLA.test(o.misto)?'čtvrť Prahy (např. Praha – Břevnov)':'obec místo okresu'):t,z});}
+  const io=navrhy.findIndex(p=>p.k==='otec'),im=navrhy.findIndex(p=>p.k==='matka');
+  if(io>=0&&im>=0){navrhy[io].t='jméno otce nebo matky';navrhy.splice(im,1);}}
+ // Dalšího předka nabízíme, až je první osoba použitelná (nebo když jinak nejde začít: mladá osoba, cizina) – a jen když by šanci opravdu zvýšil.
  if(o&&(maStart(os,doklad)||ciziOsoba(o)||(rokZ(o.rok).rok||0)>HRANICE)){const z=skore(os.concat([{jmeno:'x',prijmeni:'x',rok:'1880',misto:'x'}]),doklad)-ted;if(z>0)navrhy.push({k:'_osoba',t:'další předek (třeba jeho rodiče)',z});}
+ if(!doklad){const z=skore(os,true)-ted;if(z>0)navrhy.push({k:'_doklad',t:'fotka rodného nebo oddacího listu či hrobu',z});}
  navrhy.sort((a,b)=>b.z-a.z);
+ sanceStav={ted,navrhy:navrhy.slice(0,3),o};
  const nej=navrhy[0];let zona=ted<35?'red':ted<70?'yellow':'green';
  box.dataset.zona=zona;document.getElementById('sanceZona').textContent=SANCE_ZONY[zona][0];
  const pr=document.getElementById('sancePruh');pr.setAttribute('aria-valuenow',ted);pr.setAttribute('aria-valuetext',ted+' % – '+SANCE_ZONY[zona][0]);
@@ -315,7 +337,7 @@ function sance(){const box=document.getElementById('sance');if(!box)return;const
  const kdo=os.length>1&&o?(' u osoby '+[o.jmeno,o.prijmeni].filter(Boolean).join(' ')).trimEnd():'';
  let tip;
  if(o&&ciziOsoba(o)&&!maStart(os,doklad))tip='Archivy mimo Česko a Slovensko neprohledáváme. Přidejte předka, který žil u nás (jméno, rok a obec narození), a do poznámky napište, odkud rodina přišla.';
- else if(nej)tip=nej.k==='_osoba'?`Nejvíc vám teď pomůže přidat dalšího předka s rokem a obcí narození – třeba rodiče nebo předka z druhé strany rodiny (+${nej.z} %).`:`Nejvíc vám teď pomůže${kdo}: ${nej.t} (+${nej.z} %).`;
+ else if(nej)tip=nej.k==='_doklad'?`Nejvíc vám teď pomůže přiložit fotku rodného či oddacího listu nebo hrobu s daty (+${nej.z} %).`:nej.k==='_osoba'?`Nejvíc vám teď pomůže přidat dalšího předka s rokem a obcí narození – třeba rodiče nebo předka z druhé strany rodiny (+${nej.z} %).`:`Nejvíc vám teď pomůže${kdo}: ${nej.t} (+${nej.z} %).`;
  else if(!maStart(os,doklad)){const r=o?rokZ(o.rok):{};
   tip=o&&ciziOsoba(o)?'Archivy mimo Česko a Slovensko neprohledáváme. Přidejte předka, který žil u nás (jméno, rok a obec narození), a do poznámky napište, odkud rodina přišla.':r.rok>HRANICE_RODICE?'Narození po roce '+HRANICE_RODICE+' v matrikách nenajdeme. Přidejte rodiče této osoby jako další osobu (jméno, rok a obec narození).'
   :r.rok>HRANICE?'U narození po roce '+HRANICE+' hledáme přes rodiče: doplňte oba rodiče a obec nebo místo jejich sňatku.'
@@ -323,16 +345,14 @@ function sance(){const box=document.getElementById('sance');if(!box)return;const
  else if(!doklad)tip='Výborně, máte vyplněno vše podstatné. Fotka rodného či oddacího listu nebo hrobu s daty by šanci ještě zvýšila.';
  else tip='Máme vše, co potřebujeme. Děkujeme!';
  const tipEl=document.getElementById('sanceTip');if(tipEl.textContent!==tip)tipEl.textContent=tip;
- const ul=document.getElementById('sanceCo'),podpis=JSON.stringify([bi,doklad,ted,navrhy.slice(0,4)]);
+ const ul=document.getElementById('sanceCo'),vyber=ted<80?sanceStav.navrhy:[],podpis=JSON.stringify([bi,doklad,ted,vyber.map(p=>p.k+p.z)]);
  if(ul.dataset.podpis!==podpis){ul.dataset.podpis=podpis;ul.innerHTML='';
- navrhy.slice(0,4).forEach((p,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';if(!i)b.className='top';
+ vyber.forEach((p,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className=(i?'':'top ')+(p.k==='_doklad'?'doklad':'');
   b.textContent=p.t.charAt(0).toUpperCase()+p.t.slice(1)+' ';const z=document.createElement('span');z.textContent='+'+p.z+'\u00a0%';b.appendChild(z);
-  b.onclick=()=>{udal('formular:sance_navrh',{navrh:p.k,odhad:ted});if(p.k==='_osoba')document.getElementById('pridat').click();else sanceFokus(o.el,p.k);};li.appendChild(b);ul.appendChild(li);});
- if(!doklad){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='doklad';b.textContent='Fotka dokladu nebo hrobu ';
-  const z=document.createElement('span');z.textContent='+'+(skore(os,true)-ted)+'\u00a0%';b.appendChild(z);
-  b.onclick=()=>{udal('formular:sance_navrh',{navrh:'doklad',odhad:ted});const v=document.querySelector('label.vyber');v.scrollIntoView({behavior:'smooth',block:'center'});v.focus&&document.getElementById('fotky').focus({preventScroll:true});};li.appendChild(b);ul.appendChild(li);}}
+  b.onclick=()=>sanceAkce(p,o,ted);li.appendChild(b);ul.appendChild(li);});}
  if(box.dataset.posl!==zona){if(box.dataset.posl)udal('formular:sance',{zona,odhad:ted});box.dataset.posl=zona;}}
 function sanceFokus(d,k){const el=d.querySelector(`[data-pole=${k}]`);if(!el)return;const det=el.closest('details');if(det)det.open=true;
+ const rod=el.closest('.rodice');if(rod){rod.dataset.otevreno='1';rod.hidden=false;const tx=rod.querySelector('.rodtx');if(tx&&!(((rokZ(d.querySelector('[data-pole=rok]').value).rok)||0)>HRANICE))tx.textContent='Jména rodičů a místo jejich sňatku nám pomohou osobu spolehlivě ztotožnit.';}
  const cil=el.classList.contains('sr')?el.nextElementSibling.querySelector('.chip'):el;cil.scrollIntoView({behavior:'smooth',block:'center'});cil.focus({preventScroll:true});}
 // Plovoucí ukazatel nesmí zakrýt pole, na kterém je kurzor (desktop, ukazatel je sticky)
 function odkryj(el){const m=document.getElementById('sance');if(!m||getComputedStyle(m).position!=='sticky'||m.contains(el)||!document.getElementById('krok1').contains(el))return;const a=el.getBoundingClientRect(),b=m.getBoundingClientRect();if(a.top<b.bottom+8&&a.bottom>b.top)window.scrollBy({top:a.top-b.bottom-16,behavior:'instant'});}
@@ -398,7 +418,18 @@ function rezim(dotaz){document.getElementById('rezim').value=dotaz?'dotaz':'obje
 const telOk=v=>{const c=v.replace(/[\s().-]/g,'');return /^(\+|00)?\d{9,15}$/.test(c);};
 const jeDotaz=()=>document.getElementById('rezim').value==='dotaz';
 document.getElementById('poradit').onclick=()=>{for(const el of F.querySelectorAll('input[type=text]'))el.value=el.value.replace(/\s+/g,' ').trim();udal('formular:dotaz',{});rezim(true);udal('formular:hotovo',{n:1});jdi(2);};
-document.getElementById('dal').onclick=()=>{rezim(false);for(const el of F.querySelectorAll('input[type=text]'))el.value=el.value.replace(/\s+/g,' ').trim();if(krok1ok()){udal('formular:hotovo',{n:1});jdi(2);}};
+// Měkká brzda: pod 50 % upozorníme, co zjistit; nikdy neblokujeme („Pokračovat i tak“).
+let brzdaOk=false;const BRZDA=document.getElementById('brzda'),BRZDA_POLE=document.getElementById('brzdaPole');
+function brzdaZavri(){BRZDA.hidden=true;}
+document.getElementById('dal').onclick=()=>{rezim(false);for(const el of F.querySelectorAll('input[type=text]'))el.value=el.value.replace(/\s+/g,' ').trim();
+ if(!krok1ok())return;
+ if(sanceStav.ted<50&&!brzdaOk){const ul=document.getElementById('brzdaSeznam');ul.innerHTML='';
+  sanceStav.navrhy.forEach(p=>{const li=document.createElement('li');li.textContent=p.t.charAt(0).toUpperCase()+p.t.slice(1)+' (+'+p.z+'\u00a0%)';ul.appendChild(li);});
+  BRZDA.hidden=false;BRZDA_POLE.value='zobrazena';BRZDA.scrollIntoView({behavior:'smooth',block:'center'});udal('formular:brzda',{akce:'zobrazena',odhad:sanceStav.ted});return;}
+ udal('formular:hotovo',{n:1});jdi(2);};
+document.getElementById('brzdaDoplnit').onclick=()=>{BRZDA_POLE.value='doplnit';udal('formular:brzda',{akce:'doplnit',odhad:sanceStav.ted});brzdaZavri();const p=sanceStav.navrhy.find(x=>x.k!=='_doklad')||sanceStav.navrhy[0];if(p)sanceAkce(p,sanceStav.o,sanceStav.ted);};
+document.getElementById('brzdaDal').onclick=()=>{BRZDA_POLE.value='pokracovat_i_tak';udal('formular:brzda',{akce:'pokracovat_i_tak',odhad:sanceStav.ted});brzdaOk=true;brzdaZavri();udal('formular:hotovo',{n:1});jdi(2);};
+F.addEventListener('input',()=>{if(brzdaOk||!BRZDA.hidden){brzdaOk=false;brzdaZavri();}});
 document.getElementById('zpet').onclick=()=>{if(history.state&&history.state.krok===2)history.back();else jdi(1,true);};
 window.addEventListener('popstate',()=>{if(!K2.hidden){jdi(1,true);setTimeout(()=>document.getElementById('dal').focus({preventScroll:true}),350);}});
 // Kontrola po opuštění pole (ne při psaní) + zelená fajfka u správně vyplněného
@@ -462,6 +493,6 @@ addEventListener('resize',()=>{if(!bezi||!raf){box(pocatek());od=pocatek();i=0;s
 })();
 </script>
 <a class="sticky" id="sticky" href="#objednat" data-ev="cta-sticky" hidden>Získat náhled zdarma</a>
-<script src="mereni.js?v=20261124a" defer></script>
+<script src="mereni.js?v=20261217a" defer></script>
 </body>
 </html>

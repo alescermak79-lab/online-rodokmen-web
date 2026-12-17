@@ -155,6 +155,9 @@
     document.addEventListener("formular:sance_navrh", function (e) {
       udalost("formular_sance_navrh", { navrh: e.detail.navrh, odhad: e.detail.odhad });
     });
+    document.addEventListener("formular:brzda", function (e) {
+      udalost("formular_brzda", { akce: e.detail.akce, odhad: e.detail.odhad });
+    });
     document.addEventListener("formular:krok", function (e) {
       udalost("formular_krok_" + e.detail.n, { krok: e.detail.n });
       krokCas = Date.now();
