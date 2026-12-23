@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261223e">
+<link rel="stylesheet" href="styl.css?v=20261223f">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -499,6 +499,20 @@ addEventListener('resize',()=>{if(!bezi||!raf){box(pocatek());od=pocatek();i=0;s
 </script>
 <a class="sticky" id="sticky" href="#objednat" data-ev="cta-sticky" hidden>Získat náhled zdarma</a>
 <script>/* vánoční sleva: po 31. 12. 2026 se sama skryje */(function(){if(Date.now()<new Date('2027-01-01T00:00:00+01:00').getTime())return;document.querySelectorAll('.akce,.akce-cena,.akce-text').forEach(function(e){e.hidden=true});document.querySelectorAll('.bezna-cena').forEach(function(e){e.hidden=false})})();</script>
+<script>
+/* Na mobilu jsou úvodní sekce sbalené (nadpis = přepínač), aby byl formulář blíž. Bez JS a na desktopu je vše rozbalené. */
+(function(){var mq=window.matchMedia&&matchMedia("(max-width:700px)");if(!mq||!mq.matches)return;
+var ids=["jak","hotovy","cena","pripravit"],S=[];
+ids.forEach(function(id){var s=document.getElementById(id),h=s&&s.querySelector(":scope>h2");if(!s||!h)return;
+ s.classList.add("sbal","zav");h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded","false");S.push(s);
+ var t=function(o){var z=typeof o==="boolean"?!o:!s.classList.contains("zav");s.classList.toggle("zav",z);h.setAttribute("aria-expanded",String(!z));};
+ s._t=t;h.addEventListener("click",function(){t();});
+ h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t();}});});
+function otevri(hash){var s=hash&&document.getElementById(hash.slice(1));if(!s)return;var p=s.closest(".sbal")||s;if(p._t)p._t(true);}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)otevri(a.getAttribute("href"));});
+window.addEventListener("hashchange",function(){otevri(location.hash);});
+otevri(location.hash);})();
+</script>
 <script src="mereni.js?v=20261217a" defer></script>
 </body>
 </html>
