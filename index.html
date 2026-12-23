@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261223b">
+<link rel="stylesheet" href="styl.css?v=20261223d">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -33,7 +33,7 @@
 <section class="hero">
   <div>
     <h1>Váš rodokmen z matrik. Nejdřív náhled zdarma, platíte jen za doložené předky.</h1>
-    <p class="lead"><b>Stačí fotka rodného, křestního či oddacího listu nebo hrobu s daty – nebo jméno předka narozeného do roku 1910 a jeho obec.</b> Prohledáme digitalizované matriky archivů v Česku a na Slovensku. Dostanete strom, přehled osob a odkaz na každý archivní zápis.</p>
+    <p class="lead"><b>Stačí fotka rodného, křestního či oddacího listu nebo hrobu s daty – nebo jméno předka narozeného do roku 1910 a jeho obec.</b><span class="vic"> Prohledáme digitalizované matriky archivů v Česku a na Slovensku. Dostanete strom, přehled osob a odkaz na každý archivní zápis.</span></p>
     <div class="cta"><a class="btn" href="#objednat" data-ev="cta-hero">Získat náhled zdarma</a><a class="btn sec" href="#hotovy" data-ev="cta-ukazka">Prohlédnout hotový rodokmen</a></div>
     <small>Náhled do 5 pracovních dnů. Když nic nedohledáme, neplatíte vůbec nic.</small>
   </div>
@@ -121,9 +121,11 @@
   <div class="steps">
     <div class="step"><h3>Ideálně</h3><p>Rodný nebo oddací list prarodičů (fotka z mobilu stačí). Obsahuje jména a místa narození jejich rodičů, tedy rovnou další generaci.</p></div>
     <div class="step"><h3>Stačí i</h3><p>Jméno, rok a obec narození předka narozeného do roku 1910. U mladších (dědeček, babička) k tomu jména jejich rodičů a obec, kde se rodiče brali.</p></div>
-    <div class="step"><h3>Kde to najít</h3><p>Staré rodné, křestní a oddací listy, úmrtní oznámení, náhrobky, nejstarší příbuzní. Nemáte nic? Matriční úřad v místě narození vám jako potomkovi vystaví výpis z matriky.</p></div>
     <div class="step"><h3>Prosíme</h3><p>Na dokladech zakryjte rodná čísla (stačí prstem nebo papírkem). Nepotřebujeme je a nechceme je ukládat.</p></div>
   </div>
+  <details class="vice"><summary>Kde doklady najít</summary><div class="steps">
+    <div class="step"><h3>Kde to najít</h3><p>Staré rodné, křestní a oddací listy, úmrtní oznámení, náhrobky, nejstarší příbuzní. Nemáte nic? Matriční úřad v místě narození vám jako potomkovi vystaví výpis z matriky.</p></div>
+  </div></details>
 </section>
 
 <section id="objednat">
@@ -148,8 +150,8 @@
         <li><b>předek narozený do roku 1910</b> – jméno, přibližný rok a obec,</li>
         <li><b>prarodič narozený 1911–1930</b> – jména jeho rodičů a kde se brali.</li>
       </ol>
-      <div class="sance" id="sance" data-zona="red">
-        <div class="sance-hl"><span class="tecka" aria-hidden="true"></span><b id="sanceZona">Zatím malá šance</b><span class="pozn">orientační odhad šance, že předky najdeme</span></div>
+      <div class="sance" id="sance" data-zona="red" data-prazdno="1">
+        <div class="sance-hl"><span class="tecka" aria-hidden="true"></span><b id="sanceZona">Začněte tím, co víte</b><span class="pozn">orientační odhad šance, že předky najdeme</span></div>
         <div class="sance-pruh" role="meter" aria-label="Odhad šance, že předky najdeme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sancePruh"><i class="ted"></i></div>
         <div class="sance-osa" aria-hidden="true"><span>málo údajů</span><span>slušná šance</span><span>velká šance</span></div>
         <p class="sance-tip" id="sanceTip" aria-live="polite"></p>
@@ -157,7 +159,7 @@
         <input type="hidden" name="sance_odhad" id="sanceOdhad">
       </div>
       <div id="osoby"></div>
-      <div class="start" id="start" aria-live="polite"><span class="ik">?</span><span class="tx">Zatím nemáme kde začít: přiložte doklad, nebo doplňte u některé osoby rok a obec narození.</span></div>
+      <div class="start neutral" id="start" aria-live="polite"><span class="ik">?</span><span class="tx"><b>Začněte jedním předkem:</b> stačí příjmení, rok a obec narození, nebo fotka dokladu. Co nevíte, nechte prázdné.</span></div>
       <div class="unik" id="unik" hidden><span>Víc toho nevíte?</span> <button type="button" class="btn sec" id="poradit">Poraďte mi zdarma, jak údaje zjistit</button></div>
       <button type="button" class="btn sec" id="pridat">+ Přidat dalšího předka</button>
       <p class="hint">Každý další předek s rokem a obcí narození je další cesta, kudy můžeme v matrikách začít – třeba rodiče osoby uvedené výše nebo předek z druhé strany rodiny.</p>
@@ -233,17 +235,17 @@
 const VZTAHY=["dědeček (z otcovy strany)","babička (z otcovy strany)","dědeček (z matčiny strany)","babička (z matčiny strany)","pradědeček","prababička","otec","matka","jiný příbuzný"];
 let n=0,soubory=[];
 function pridej(vztah,data){n++;const d=document.createElement('div');d.className='osoba';d.innerHTML=`
-<div><label for="o${n}j">Křestní jméno</label><input id="o${n}j" type="text" name="osoba${n}_jmeno" data-pole="jmeno" autocomplete="off" maxlength="60">
+<div><label for="o${n}j">Křestní jméno</label><input id="o${n}j" type="text" name="osoba${n}_jmeno" data-pole="jmeno" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="60">
 <label class="check mini"><input type="checkbox" name="osoba${n}_jmeno_nezname" data-pole="jmeno_nezname" value="ano"><span>Křestní jméno neznám</span></label></div>
-<div><label for="o${n}p">Příjmení <span class="dop">(u žen i rodné)</span></label><input id="o${n}p" type="text" name="osoba${n}_prijmeni" data-pole="prijmeni" required autocomplete="off" maxlength="60"></div>
+<div><label for="o${n}p">Příjmení <span class="dop">(u žen i rodné)</span></label><input id="o${n}p" type="text" name="osoba${n}_prijmeni" data-pole="prijmeni" autocapitalize="words" enterkeyhint="next" required autocomplete="off" maxlength="60"></div>
 <div><label for="o${n}v">Vztah k vám</label><select id="o${n}v" name="osoba${n}_vztah" data-pole="vztah">${VZTAHY.map(v=>`<option${v===vztah?' selected':''}>${v}</option>`).join('')}</select></div>
-<div><label for="o${n}r">Rok narození <span class="dop">(i přibližně)</span></label><input id="o${n}r" type="text" name="osoba${n}_rok" data-pole="rok" placeholder="1905, asi 1905" inputmode="numeric" maxlength="20">
+<div><label for="o${n}r">Rok narození <span class="dop">(i přibližně)</span></label><input id="o${n}r" type="text" name="osoba${n}_rok" data-pole="rok" placeholder="např. 1905" inputmode="numeric" maxlength="20">
 <label class="check mini"><input type="checkbox" name="osoba${n}_rok_nevim" data-pole="rok_nevim" value="ano"><span>Rok nevím</span></label></div>
-<div><label for="o${n}m">Obec narození <span class="dop">(nebo sňatku; okres, pokud víte)</span></label><input id="o${n}m" type="text" name="osoba${n}_misto" data-pole="misto" placeholder="obec, okres; v Praze čtvrť" maxlength="80"></div>
+<div><label for="o${n}m">Obec narození <span class="dop">(nebo sňatku; okres, pokud víte)</span></label><input id="o${n}m" type="text" name="osoba${n}_misto" data-pole="misto" autocapitalize="words" enterkeyhint="next" placeholder="obec, okres; v Praze čtvrť" maxlength="80"></div>
 <div class="rodice" hidden>
 <p class="rodtx">Narození po roce 1910 většinou není v matrikách na internetu. Uveďte prosím rodiče této osoby – hledat budeme přes jejich sňatek.</p>
-<div><label for="o${n}o">Otec <span class="dop">(jméno a příjmení)</span></label><input id="o${n}o" type="text" name="osoba${n}_otec" data-pole="otec" autocomplete="off" maxlength="120"></div>
-<div><label for="o${n}k">Matka <span class="dop">(i rodné příjmení)</span></label><input id="o${n}k" type="text" name="osoba${n}_matka" data-pole="matka" autocomplete="off" maxlength="120"></div>
+<div><label for="o${n}o">Otec <span class="dop">(jméno a příjmení)</span></label><input id="o${n}o" type="text" name="osoba${n}_otec" data-pole="otec" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="120"></div>
+<div><label for="o${n}k">Matka <span class="dop">(i rodné příjmení)</span></label><input id="o${n}k" type="text" name="osoba${n}_matka" data-pole="matka" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="120"></div>
 <div class="cela"><label for="o${n}s">Kde a kdy se rodiče brali <span class="dop">(i přibližně)</span></label><input id="o${n}s" type="text" name="osoba${n}_snatek_rodicu" data-pole="snatek" placeholder="např. Kolín, asi 1920" autocomplete="off" maxlength="120"></div>
 </div>
 <button type="button" class="rm" title="Odebrat osobu" aria-label="Odebrat osobu">×</button>`;
@@ -267,7 +269,7 @@ function rokZ(s){s=(s||'').trim();if(!s)return{prazdny:true};const m=s.match(/(1
 function start(){const box=document.getElementById('start');if(!box)return;let kotva=false,pres=false,mladi=0;
  for(const d of document.querySelectorAll('#osoby .osoba')){const v=p=>d.querySelector(`[data-pole=${p}]`).value.trim();const r=rokZ(v('rok')),m=v('misto'),rod=d.querySelector('.rodice');let ch=d.querySelector(':scope > .chyba:not(.inl):not(.chyba2)');
   const mlada=!!(r.rok&&r.rok>HRANICE);rod.hidden=!(mlada&&r.rok<=HRANICE_RODICE)&&!v('otec')&&!v('matka')&&!v('snatek')&&!rod.dataset.otevreno;
-  let txt='';if(r.budouci)txt='Rok narození je v budoucnosti – zkontrolujte ho prosím.';else if(r.chyba)txt='Rok nepoznáme – napište letopočet čtyřmi číslicemi, klidně přibližně (např. „asi 1905“).';
+  let txt='';if(r.budouci)txt='Rok narození je v budoucnosti – zkontrolujte ho prosím.';else if(r.chyba)txt='Rok nepoznáme – napište letopočet čtyřmi číslicemi, klidně přibližně (např. 1905).';
   else if(r.rok&&r.rok>HRANICE_RODICE)txt=`Narození po roce ${HRANICE_RODICE} je na hledání v matrikách příliš mladé. Přidejte prosím rodiče této osoby jako další osoby (jméno, rok a obec narození), nebo přiložte její rodný či oddací list.`;
   else if(CIZINA.test(m)||CIZINA.test(v('snatek')))txt='Archivy mimo Česko a Slovensko neprohledáváme. Přidejte prosím předka, který žil u nás (jméno, rok a obec narození), a do poznámky napište, odkud rodina přišla.';
   else if(/^praha\.?$/i.test(m))txt='Praha má desítky farností. Připište prosím čtvrť nebo kostel (např. „Praha – Břevnov“), jinak nevíme, ve které matrice hledat.';
@@ -277,11 +279,12 @@ function start(){const box=document.getElementById('start');if(!box)return;let k
   else if(m&&bezRokuOk({rok_nevim:d.querySelector('[data-pole=rok_nevim]').checked,rok:v('rok'),vztah:v('vztah')}))kotva=true;
   else if(mlada&&r.rok<=HRANICE_RODICE&&v('otec')&&v('matka')&&(m||v('snatek')))pres=true;
   else if(mlada)mladi++;}
- const doklad=soubory.length>0;const ik=box.querySelector('.ik'),tx=box.querySelector('.tx');const setS=(c,i,h)=>{if(box.dataset.s===c+i+h)return;box.dataset.s=c+i+h;box.classList.remove('ok','ne');box.classList.add(c);ik.textContent=i;tx.innerHTML=h;};
+ const doklad=soubory.length>0;const ik=box.querySelector('.ik'),tx=box.querySelector('.tx');const setS=(c,i,h)=>{if(box.dataset.s===c+i+h)return;box.dataset.s=c+i+h;box.classList.remove('ok','ne','neutral');box.classList.add(c);ik.textContent=i;tx.innerHTML=h;};
  if(doklad){setS('ok','✓','<b>Máme kde začít</b> – vyjdeme z přiloženého dokladu. Pokud znáte roky a obce, doplňte je i tak.');}
  else if(kotva){setS('ok','✓','<b>Máme kde začít.</b> Čím víc osob, roků a obcí doplníte, tím hlouběji se dostaneme.');}
  else if(pres){setS('ok','✓','<b>Zkusíme začít přes sňatek rodičů.</b> Jistější je přiložit rodný či oddací list, nebo přidat předka narozeného do roku 1910.');}
  else if(sanceData().some(ciziOsoba)){setS('ne','!','<b>Zatím nemáme kde začít:</b> archivy mimo Česko a Slovensko neprohledáváme. Přidejte předka, který žil u nás, nebo přiložte doklad.');}
+ else if(!doklad&&!document.body.dataset.pokus&&![...document.querySelectorAll('#osoby [data-pole]')].some(e=>e.type==='checkbox'?e.checked:e.tagName!=='SELECT'&&e.value.trim())){setS('neutral','?','<b>Začněte jedním předkem:</b> stačí příjmení, rok a obec narození, nebo fotka dokladu. Co nevíte, nechte prázdné.');}
  else{setS('ne','!',mladi?`<b>Zatím nemáme kde začít:</b> knihy narozených po roce ${HRANICE} většinou nejsou na internetu. Doplňte u osoby jména obou rodičů a obec, přidejte předka narozeného do roku ${HRANICE}, nebo přiložte rodný či oddací list.`:`<b>Zatím nemáme kde začít:</b> přiložte rodný či oddací list nebo fotku hrobu s daty, nebo u aspoň jedné osoby doplňte rok a obec narození.`);}
  const ok=kotva||pres||doklad;const u=document.getElementById('unik');if(u)u.hidden=ok;sance();return ok;}
 // Ukazatel šance: orientační body za vyplněné údaje (stejná pravidla jako „Máme kde začít?“).
@@ -332,6 +335,7 @@ function sance(){const box=document.getElementById('sance');if(!box)return;const
  sanceStav={ted,navrhy:navrhy.slice(0,3),o};
  const nej=navrhy[0];let zona=ted<35?'red':ted<70?'yellow':'green';
  box.dataset.zona=zona;document.getElementById('sanceZona').textContent=SANCE_ZONY[zona][0];
+ const prazdno=ted===0&&!doklad;box.dataset.prazdno=prazdno?'1':'';if(prazdno)document.getElementById('sanceZona').textContent='Začněte tím, co víte';
  const pr=document.getElementById('sancePruh');pr.setAttribute('aria-valuenow',ted);pr.setAttribute('aria-valuetext',ted+' % – '+SANCE_ZONY[zona][0]);
  pr.querySelector('.ted').style.width=Math.max(4,ted)+'%';
  document.getElementById('sanceOdhad').value=ted;
@@ -422,7 +426,7 @@ document.getElementById('poradit').onclick=()=>{for(const el of F.querySelectorA
 // Měkká brzda: pod 50 % upozorníme, co zjistit; nikdy neblokujeme („Pokračovat i tak“).
 let brzdaOk=false;const BRZDA=document.getElementById('brzda'),BRZDA_POLE=document.getElementById('brzdaPole');
 function brzdaZavri(){BRZDA.hidden=true;}
-document.getElementById('dal').onclick=()=>{rezim(false);for(const el of F.querySelectorAll('input[type=text]'))el.value=el.value.replace(/\s+/g,' ').trim();
+document.getElementById('dal').onclick=()=>{document.body.dataset.pokus='1';start();rezim(false);for(const el of F.querySelectorAll('input[type=text]'))el.value=el.value.replace(/\s+/g,' ').trim();
  if(!krok1ok())return;
  if(sanceStav.ted<50&&!brzdaOk){const ul=document.getElementById('brzdaSeznam');ul.innerHTML='';
   sanceStav.navrhy.forEach(p=>{const li=document.createElement('li');li.textContent=p.t.charAt(0).toUpperCase()+p.t.slice(1)+' (+'+p.z+'\u00a0%)';ul.appendChild(li);});
@@ -451,7 +455,7 @@ document.getElementById('f').addEventListener('submit',e=>{const stav=document.g
  if(F.jmeno.value.length<3){chyba(F.jmeno,'Napište prosím celé jméno a příjmení.');return;}
  if(F.telefon.value&&!telOk(F.telefon.value)){chyba(F.telefon,'Zadejte telefon včetně předvolby nebo devíti číslic, např. +420 777 123 456, nebo pole nechte prázdné.');return;}
  if(!jeDotaz())for(const d of document.querySelectorAll('#osoby .osoba')){const j=d.querySelector('[data-pole=jmeno]'),pr=d.querySelector('[data-pole=prijmeni]'),nz=d.querySelector('[data-pole=jmeno_nezname]'),rk=d.querySelector('[data-pole=rok]');if(pr.value.length<2){chyba(pr,'Napište prosím příjmení osoby, nebo ji křížkem odeberte.');return;}if(!soubory.length&&!nz.checked&&j.value.length<2){chyba(j,'Napište křestní jméno, nebo zaškrtněte „Křestní jméno neznám“.');return;}if(rokZ(rk.value).chyba){chyba(rk,'Rok napište čtyřmi číslicemi, klidně přibližně (např. „asi 1905“).');return;}}
- if(!jeDotaz()&&!start()){e.preventDefault();const s=document.getElementById('start');s.scrollIntoView({behavior:'smooth',block:'center'});s.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:500});stav.innerHTML='<span style="color:#b0432c">Zatím nemáme kde začít hledat – přiložte prosím rodný či oddací list, nebo doplňte údaje podle rámečku výše. Bez toho bychom vám museli psát o doplnění.</span>';return;}
+ if(!jeDotaz()&&!start()){document.body.dataset.pokus='1';start();e.preventDefault();const s=document.getElementById('start');s.scrollIntoView({behavior:'smooth',block:'center'});s.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:500});stav.innerHTML='<span style="color:#b0432c">Zatím nemáme kde začít hledat – přiložte prosím rodný či oddací list, nebo doplňte údaje podle rámečku výše. Bez toho bychom vám museli psát o doplnění.</span>';return;}
  stav.textContent='';const inp=document.getElementById('fotky');if(soubory.length){const dt=new DataTransfer();soubory.forEach(x=>dt.items.add(x));inp.files=dt.files;inp.name='doklad';}
  const mb=[...inp.files].reduce((a,f)=>a+f.size,0)/1048576;if(mb>MAX_MB){e.preventDefault();document.getElementById('stav').innerHTML='<span style="color:#b00">Přílohy přesahují 10 MB. Uberte fotky, nebo formulář odešlete bez nich a fotky pošlete e-mailem na zakazky@online-rodokmen.cz.</span>';return;}
  document.getElementById('odeslat').disabled=true;document.getElementById('stav').textContent='Odesílám…';});

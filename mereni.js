@@ -94,7 +94,7 @@
     }
     b.setAttribute("role", "dialog");
     b.setAttribute("aria-label", "Souhlas s měřením návštěvnosti");
-    b.innerHTML = '<div>Pro zlepšování webu bychom rádi měřili návštěvnost pomocí Google Analytics (analytické cookies) a měřili účinnost reklamy v Skliku od Seznamu (marketingové cookies). ' +
+    b.innerHTML = '<div>Rádi bychom měřili návštěvnost (Google Analytics) a účinnost reklamy (Sklik od Seznamu). ' +
       'V prohlížeči ukládáme i rozepsaný formulář, abyste o něj nepřišli. <a href="ochrana-udaju.html#cookies-info">Více o ochraně údajů</a></div>' +
       '<div class="cookies-tl"><button class="btn btn-sek" type="button" data-volba="ne">Jen nezbytné</button>' +
       '<button class="btn" type="button" data-volba="ano">Přijmout</button></div>';
@@ -249,8 +249,10 @@
   // --- Lepicí CTA: ukáže se po odrolování hero, schová se u formuláře ---
   var st = document.getElementById("sticky"), hero = document.querySelector(".hero"), form = document.getElementById("objednat");
   if (st && hero && form && "IntersectionObserver" in window) {
-    var vHero = true, uFormu = false;
-    var obnov = function () { st.hidden = vHero || uFormu; };
+    var vHero = true, uFormu = false, uPaty = false, cook = document.getElementById("cookies"), pata = document.querySelector("footer");
+    var obnov = function () { st.hidden = vHero || uFormu || uPaty || !!(cook && !cook.hidden); };
+    if (pata) new IntersectionObserver(function (z) { uPaty = z[0].isIntersecting; obnov(); }).observe(pata);
+    if (cook && window.MutationObserver) new MutationObserver(obnov).observe(cook, { attributes: true, attributeFilter: ["hidden"] });
     new IntersectionObserver(function (z) { vHero = z[0].isIntersecting; obnov(); }).observe(hero);
     new IntersectionObserver(function (z) { uFormu = z[0].isIntersecting; obnov(); }, { rootMargin: "0px 0px -20% 0px" }).observe(form);
   }

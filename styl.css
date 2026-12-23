@@ -224,3 +224,33 @@ section.alt{padding:40px 32px;border:1px solid var(--line);border-radius:18px;ma
 .faq summary{padding:12px 0;min-height:44px;display:flex;align-items:center}
 .brzda{border:1px solid #d9b25a;background:#fbf3df;border-radius:14px;padding:14px 16px;margin:12px 0;display:grid;gap:8px;font-size:15px}.brzda p{margin:0}.brzda ul{margin:0;padding-left:20px}.brzda-tl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .akce{background:#fbf3df;border:1px solid #d9b25a;border-radius:10px;padding:8px 12px;font-size:15px;margin:8px 0}.akce-cena s{font-size:22px;color:var(--muted)}.pricebox .big{line-height:1.15}.pricebox .big .za{display:block;margin-top:4px}[hidden]{display:none!important}
+
+/* === Mobilní úpravy 2026-12-23 === */
+.start.neutral{background:var(--bg);border-color:var(--line,#ddd5c8);color:var(--ink)}
+.start.neutral .ik{background:#8a8378}
+.sance[data-prazdno="1"]{--z:#8a8378}
+details.vice{margin:14px 0 0}
+details.vice>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--acc2)}
+details.vice[open]>summary{margin-bottom:8px}
+.check:has(input[type=checkbox]){min-height:44px;align-items:center}
+.check.mini:has(input[type=checkbox]){margin:2px 0 0}
+footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border-box}
+.hint,.dop,.sance-osa,.sance-osa span,.hero small{font-size:14px}
+@media(max-width:600px){
+  header.top{padding-top:8px;padding-bottom:8px;flex-wrap:nowrap}
+  header.top nav a:not(.btn){display:none}
+  header.top nav{display:flex;align-items:center}
+  header.top nav .btn{margin-left:0!important;padding:10px 16px!important;min-height:44px;box-sizing:border-box}
+  .logo{font-size:20px}
+  .hero{padding:16px 0 14px}
+  .hero h1{font-size:27px;line-height:1.18}
+  .hero p.lead{font-size:17px;line-height:1.45}
+  .hero .vic{display:none}
+  .hero .cta{margin:12px 0 8px}
+  .hero .cta .btn{min-height:48px;display:flex;align-items:center;justify-content:center;flex:1 1 100%}
+}
+@media(max-width:700px){
+  #poradit,#stromStop,.files .btn,.files label.btn,.files button{min-height:44px}
+  .logo{min-height:44px}
+  .cookies a{display:inline-block;padding:10px 4px;margin:-10px -4px}
+}
