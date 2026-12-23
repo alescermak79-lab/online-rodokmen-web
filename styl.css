@@ -274,3 +274,8 @@ footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border
 .hv span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600}
 .hv input:checked+span{background:var(--acc2);color:#fff;border-color:var(--acc2)}
 .hv input:focus-visible+span{outline:2px solid var(--acc2);outline-offset:2px}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:44px;line-height:1;width:52px;height:52px;display:flex;align-items:center;justify-content:center;color:#d6cfc2;cursor:pointer}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#e0a82e}
+.stars input:focus-visible+label{outline:2px solid var(--acc2);outline-offset:2px;border-radius:8px}
