@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261223j">
+<link rel="stylesheet" href="styl.css?v=20261223k">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -222,13 +222,13 @@
   <details><summary>Kolik to bude stát a jak dlouho to trvá?</summary><p>300 Kč za každého doloženého předka<span class="akce-text"> (do 31.&nbsp;12.&nbsp;2026 vánoční sleva 50 %, tedy 150 Kč u objednávek odeslaných do tohoto dne)</span>. Kolik jich bude, zjistíte z náhledu. Náhled dostanete do 5 pracovních dnů, rodokmen po zaplacení zpravidla do 24 hodin.</p></details>
   <details><summary>Jak nakládáte s mými údaji?</summary><p>Podklady a pracovní data mažeme 30 dní po uzavření zakázky. Podrobnosti v <a href="ochrana-udaju.html">zásadách ochrany osobních údajů</a>.</p></details>
 </section>
-<section id="hodnoceni" hidden>
+<section id="hodnoceni">
 <h2>Co říkají zákazníci</h2>
-<p class="hint" id="hodn-souhrn"></p>
+<p class="hint" id="hodn-souhrn">Zatím tu nejsou žádná hodnocení. Budete první? Zabere to minutu.</p>
 <div id="hodn-seznam" class="hodn-seznam"></div>
 <p><a class="btn ghost" href="hodnoceni.html">Napsat vlastní hodnocení</a></p>
 </section>
-<script>(function(){var s=document.getElementById("hodnoceni");fetch("hodnoceni.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(a){if(!Array.isArray(a)||!a.length)return;var L=document.getElementById("hodn-seznam"),sum=0;a.forEach(function(p){var n=+p.hvezdy||0;sum+=n;var d=document.createElement("blockquote");d.className="hodn-karta";var st=document.createElement("div");st.className="hodn-hv";st.setAttribute("aria-label",n+" z 5");st.textContent="★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);var t=document.createElement("p");t.textContent=p.text||"";var c=document.createElement("cite");c.textContent=p.jmeno+(p.overeno?" · ověřený zákazník":"");d.append(st,t,c);L.appendChild(d)});document.getElementById("hodn-souhrn").textContent="Průměr "+(sum/a.length).toFixed(1).replace(".",",")+" z 5 · "+a.length+" hodnocení od ověřených zákazníků";s.hidden=false}).catch(function(){})})();</script>
+<script>(function(){var s=document.getElementById("hodnoceni");fetch("hodnoceni.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(a){if(!Array.isArray(a)||!a.length)return;var L=document.getElementById("hodn-seznam"),sum=0;a.forEach(function(p){var n=+p.hvezdy||0;sum+=n;var d=document.createElement("blockquote");d.className="hodn-karta";var st=document.createElement("div");st.className="hodn-hv";st.setAttribute("aria-label",n+" z 5");st.textContent="★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);var t=document.createElement("p");t.textContent=p.text||"";var c=document.createElement("cite");c.textContent=p.jmeno+(p.overeno?" · ověřený zákazník":"");d.append(st,t,c);L.appendChild(d)});document.getElementById("hodn-souhrn").textContent="Průměr "+(sum/a.length).toFixed(1).replace(".",",")+" z 5 · "+a.length+" hodnocení od ověřených zákazníků";}).catch(function(){})})();</script>
 </main>
 
 <footer>
