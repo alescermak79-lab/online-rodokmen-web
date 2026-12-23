@@ -31,6 +31,7 @@
 </div><script src="mereni.js?v=20261124a" defer></script>
 <script>
 if(/dotaz=1/.test(location.search)){document.querySelector("h1").textContent="Děkujeme, ozveme se vám.";document.getElementById("dotazInfo").hidden=false;document.getElementById("zakInfo").hidden=true;}
+if(/hodnoceni=1/.test(location.search)){document.querySelector("h1").textContent="Děkujeme za hodnocení.";document.getElementById("zakInfo").innerHTML="<p class=\"lead\" style=\"font-size:19px;color:var(--muted)\">Moc nám pomáhá. Kdybyste cokoli potřebovali, stačí odpovědět na kterýkoli náš e-mail.</p><a class=\"btn\" href=\"/\">Zpět na úvod</a>";}
 if(/poukaz=1/.test(location.search)){document.getElementById("poukazInfo").hidden=false;document.getElementById("zakInfo").hidden=true;}
 try{localStorage.removeItem('rodokmen-podklady')}catch(e){}
 </script>

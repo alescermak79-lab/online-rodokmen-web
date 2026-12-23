@@ -266,3 +266,11 @@ footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border
   #krok1>fieldset:first-of-type>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .cesty-vice{margin:4px 0 0}
 }
+.hodn{border:0;padding:0;margin:14px 0}
+.hodn legend{font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:600;margin-bottom:6px}
+.hvr{display:flex;gap:8px}
+.hv{flex:1;position:relative}
+.hv input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.hv span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600}
+.hv input:checked+span{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.hv input:focus-visible+span{outline:2px solid var(--acc2);outline-offset:2px}
