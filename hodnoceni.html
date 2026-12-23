@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261223i">
+<link rel="stylesheet" href="styl.css?v=20261223j">
 </head>
 <body><div class="wrap">
 <header class="top"><a class="logo" href="/"><img src="/img/logo-mark.svg" width="34" height="34" alt=""><span>Rodokmen <b>online</b></span></a></header>
@@ -36,11 +36,13 @@
 <fieldset class="hodn"><legend>Doporučili byste nás známým?</legend><div class="hvr"><label class="hv"><input type="radio" name="doporuceni" value="ano"><span>Ano</span></label><label class="hv"><input type="radio" name="doporuceni" value="ne"><span>Ne</span></label></div></fieldset>
 <label class="vyber-lbl" for="text" style="display:block;margin-top:14px;font-weight:600">Co se vám líbilo, co bychom měli zlepšit? <span style="font-weight:400;color:var(--muted)">(nepovinné)</span></label>
 <textarea id="text" name="text" rows="4" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px"></textarea>
-<label class="check" style="display:flex;gap:10px;align-items:flex-start;min-height:44px;margin-top:14px"><input type="checkbox" name="souhlas_zverejneni" value="ano" style="margin-top:4px"><span>Souhlasím, že můžete můj text (a hodnocení) zveřejnit na webu online-rodokmen.cz. Bez souhlasu zůstane hodnocení jen pro nás.</span></label>
-<label for="podpis" style="display:block;margin-top:8px;font-weight:600">Jak se pod hodnocení podepsat? <span style="font-weight:400;color:var(--muted)">(např. „Olga P., Ústí nad Labem“; jen při souhlasu)</span></label>
-<input id="podpis" name="podpis" type="text" autocomplete="off" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px">
+<label class="check" style="display:flex;gap:10px;align-items:flex-start;min-height:44px;margin-top:14px"><input type="checkbox" name="souhlas_zverejneni" value="ano" style="margin-top:4px"><span>Souhlasím se zveřejněním hodnocení, textu a jména na webu online-rodokmen.cz. Bez souhlasu zůstane hodnocení jen pro nás.</span></label>
+<label for="podpis" style="display:block;margin-top:14px;font-weight:600">Vaše jméno <span style="font-weight:400;color:var(--muted)">(zobrazí se pod hodnocením, např. „Olga P., Ústí nad Labem“)</span></label>
+<input id="podpis" name="podpis" type="text" required autocomplete="name" maxlength="60" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px">
+<label for="email" style="display:block;margin-top:14px;font-weight:600">Váš e-mail <span style="font-weight:400;color:var(--muted)">(nikde se nezobrazí, slouží jen k ověření, že jste náš zákazník)</span></label>
+<input id="email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="120" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px">
 <p style="margin-top:18px"><button class="btn" type="submit" style="min-height:48px">Odeslat hodnocení</button></p>
-<p class="hint">Údaje použijeme jen k vyhodnocení a při vašem souhlasu k zveřejnění. <a href="ochrana-udaju.html">Ochrana osobních údajů</a></p>
+<p class="hint">E-mail nezveřejňujeme. Hodnocení se na webu objeví po ověření, že pochází od zákazníka. <a href="ochrana-udaju.html">Ochrana osobních údajů</a></p>
 </form>
 </article>
 </main>

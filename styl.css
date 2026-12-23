@@ -279,3 +279,8 @@ footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border
 .stars label{font-size:44px;line-height:1;width:52px;height:52px;display:flex;align-items:center;justify-content:center;color:#d6cfc2;cursor:pointer}
 .stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#e0a82e}
 .stars input:focus-visible+label{outline:2px solid var(--acc2);outline-offset:2px;border-radius:8px}
+
+#hodnoceni{max-width:var(--w,960px);margin:32px auto;padding:0 16px}
+.hodn-seznam{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.hodn-karta{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.hodn-karta p{margin:6px 0 10px}.hodn-hv{color:#c58a00;font-size:20px;letter-spacing:2px}.hodn-karta cite{font-style:normal;color:var(--muted);font-size:14px}
