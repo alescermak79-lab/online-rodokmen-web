@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261217c">
+<link rel="stylesheet" href="styl.css?v=20261223b">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -81,7 +81,8 @@
   <div class="price">
     <div class="pricebox">
       <span class="tag">Platíte podle výsledku</span>
-      <div class="big">300 Kč <span style="font-size:18px;color:var(--muted)">za doloženého předka</span></div>
+      <div class="big"><span class="akce-cena"><s>300 Kč</s> 150 Kč</span><span class="bezna-cena" hidden>300 Kč</span> <span class="za" style="font-size:18px;color:var(--muted)">za doloženého předka</span></div>
+      <p class="akce"><b>Vánoční sleva 50 %:</b> nabídky vystavené do 31.&nbsp;12.&nbsp;2026 mají cenu 150 Kč za doloženého předka (běžně 300 Kč).</p>
       <ul>
         <li>Doložený předek = zápis v matrice jsme přečetli a navazuje na vaše údaje.</li>
         <li>Předky, u kterých si nejsme stoprocentně jistí, označíme a dostanete je <b>zdarma navíc</b>.</li>
@@ -217,7 +218,7 @@
   <details><summary>Jak poznám, že jsou údaje správně?</summary><p>U každé osoby je odkaz na sken zápisu v archivu, takže si vše můžete ověřit sami. Nejisté vazby jsou označené a neplatíte za ně.</p></details>
   <details><summary>Hledáte i mimo Česko a Slovensko?</summary><p>Zatím ne. Pokud předkové přišli odjinud, dohledáme je po hranici a napíšeme, kde pokračovat.</p></details>
   <details><summary>Kdo za tím stojí a proč tomu věřit?</summary><p>Službu provozuje 1. e-shop s.r.o., Úvaly. Podklady v archivech dohledává a rodokmen sestavuje umělá inteligence, výsledek kontrolují lidé. Nespoléháme na slib, ale na kontrolu na vaší straně: u každé osoby je archiv, kniha, snímek a odkaz na sken, takže si zápis ověříte sami. Kde si nejsme jistí, osobu označíme jako pravděpodobnou a neplatíte za ni. Když v doloženém zápisu najdete chybu, opravíme ji, nebo vám vrátíme poměrnou část ceny za chybně doložené osoby (podmínky, čl. 5).</p></details>
-  <details><summary>Kolik to bude stát a jak dlouho to trvá?</summary><p>300 Kč za každého doloženého předka. Kolik jich bude, zjistíte z náhledu. Náhled dostanete do 5 pracovních dnů, rodokmen po zaplacení zpravidla do 24 hodin.</p></details>
+  <details><summary>Kolik to bude stát a jak dlouho to trvá?</summary><p>300 Kč za každého doloženého předka<span class="akce-text"> (do 31.&nbsp;12.&nbsp;2026 vánoční sleva 50 %, tedy 150 Kč u nabídek vystavených do tohoto dne)</span>. Kolik jich bude, zjistíte z náhledu. Náhled dostanete do 5 pracovních dnů, rodokmen po zaplacení zpravidla do 24 hodin.</p></details>
   <details><summary>Jak nakládáte s mými údaji?</summary><p>Podklady a pracovní data mažeme 30 dní po uzavření zakázky. Podrobnosti v <a href="ochrana-udaju.html">zásadách ochrany osobních údajů</a>.</p></details>
 </section>
 </main>
@@ -493,6 +494,7 @@ addEventListener('resize',()=>{if(!bezi||!raf){box(pocatek());od=pocatek();i=0;s
 })();
 </script>
 <a class="sticky" id="sticky" href="#objednat" data-ev="cta-sticky" hidden>Získat náhled zdarma</a>
+<script>/* vánoční sleva: po 31. 12. 2026 se sama skryje */(function(){if(Date.now()<new Date('2027-01-01T00:00:00+01:00').getTime())return;document.querySelectorAll('.akce,.akce-cena,.akce-text').forEach(function(e){e.hidden=true});document.querySelectorAll('.bezna-cena').forEach(function(e){e.hidden=false})})();</script>
 <script src="mereni.js?v=20261217a" defer></script>
 </body>
 </html>
