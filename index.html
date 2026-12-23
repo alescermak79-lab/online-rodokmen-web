@@ -502,7 +502,7 @@ addEventListener('resize',()=>{if(!bezi||!raf){box(pocatek());od=pocatek();i=0;s
 <script>
 /* Na mobilu jsou úvodní sekce sbalené (nadpis = přepínač), aby byl formulář blíž. Bez JS a na desktopu je vše rozbalené. */
 (function(){var mq=window.matchMedia&&matchMedia("(max-width:700px)");if(!mq||!mq.matches)return;
-var ids=["jak","hotovy","cena","pripravit"],S=[];
+var ids=["jak","hotovy","pripravit"],S=[];
 ids.forEach(function(id){var s=document.getElementById(id),h=s&&s.querySelector(":scope>h2");if(!s||!h)return;
  s.classList.add("sbal","zav");h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded","false");S.push(s);
  var t=function(o){var z=typeof o==="boolean"?!o:!s.classList.contains("zav");s.classList.toggle("zav",z);h.setAttribute("aria-expanded",String(!z));};
