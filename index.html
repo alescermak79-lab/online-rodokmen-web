@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261223f">
+<link rel="stylesheet" href="styl.css?v=20261223g">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -137,12 +137,12 @@
     <div class="krok" id="krok1" data-krok="1">
     <fieldset>
       <legend>Co o rodině víte</legend>
-      <p class="hint"><b>Od koho začneme?</b> Matriky na internetu končí zhruba rokem 1910. Stačí jedno z toho:</p>
-      <ol class="cesty">
+      <div class="hint"><b>Od koho začneme?</b> Stačí jeden předek narozený do roku 1910 (jméno, přibližný rok a obec) nebo fotka dokladu. <details class="vice cesty-vice"><summary>Další možnosti</summary><ol class="cesty">
         <li><b>fotka</b> rodného, křestního nebo oddacího listu či hrobu s daty (přidáte níže),</li>
         <li><b>předek narozený do roku 1910</b> – jméno, přibližný rok a obec,</li>
         <li><b>prarodič narozený 1911–1930</b> – jména jeho rodičů a kde se brali.</li>
-      </ol>
+      </ol></details></div>
+      <div id="osoby"></div>
       <div class="sance" id="sance" data-zona="red" data-prazdno="1">
         <div class="sance-hl"><span class="tecka" aria-hidden="true"></span><b id="sanceZona">Začněte tím, co víte</b><span class="pozn">orientační odhad šance, že předky najdeme</span></div>
         <div class="sance-pruh" role="meter" aria-label="Odhad šance, že předky najdeme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sancePruh"><i class="ted"></i></div>
@@ -151,7 +151,6 @@
         <ul class="sance-co" id="sanceCo" aria-label="Co vám přidá nejvíc"></ul>
         <input type="hidden" name="sance_odhad" id="sanceOdhad">
       </div>
-      <div id="osoby"></div>
       <div class="start neutral" id="start" aria-live="polite"><span class="ik">?</span><span class="tx"><b>Začněte jedním předkem:</b> stačí příjmení, rok a obec narození, nebo fotka dokladu. Co nevíte, nechte prázdné.</span></div>
       <div class="unik" id="unik" hidden><span>Víc toho nevíte?</span> <button type="button" class="btn sec" id="poradit">Poraďte mi zdarma, jak údaje zjistit</button></div>
       <button type="button" class="btn sec" id="pridat">+ Přidat dalšího předka</button>

@@ -262,3 +262,7 @@ footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border
   section.sbal.zav>*:not(h2){display:none}
   section.sbal>h2:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 }
+@media(max-width:700px){
+  #krok1>fieldset:first-of-type>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cesty-vice{margin:4px 0 0}
+}
