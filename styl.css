@@ -308,3 +308,10 @@ footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border
 .sance-co button.top span{color:var(--acc)}
 body:not([data-pokus]) #start{display:none}
 @media(min-width:700px){.sance{position:static;box-shadow:none}}
+
+.osoba .chyba2{margin:6px 0 0;font-size:15px;line-height:1.35;font-weight:600;color:#a3271b}
+.osoba [aria-invalid=true]{border-color:#a3271b;border-width:2px}
+.files label.vyber{min-height:44px}
+.foto-mala .files label.vyber{min-height:44px}
+.rok-sel{border-color:#8f857b}
+@media(max-width:400px){.sance{padding:14px 12px}.sance-hl{flex-wrap:wrap;gap:6px 12px}.sance-txt{flex:1 1 100%}.sance-co button{padding:8px 12px}}

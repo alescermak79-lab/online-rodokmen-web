@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261224d">
+<link rel="stylesheet" href="styl.css?v=20261224f">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -405,9 +405,12 @@ function udal(n,d){document.dispatchEvent(new CustomEvent(n,{detail:d||{}}));}
 function jdi(k,bezHistorie){if(k===2&&!bezHistorie&&K2.hidden)try{history.pushState({krok:2},'')}catch(e){}
  K1.hidden=k!==1;K2.hidden=k!==2;document.querySelectorAll('#postup li').forEach(li=>li.classList.toggle('akt',+li.dataset.k===k));
  document.getElementById('objednat').scrollIntoView({behavior:'smooth',block:'start'});udal('formular:krok',{n:k});if(k===2)setTimeout(()=>F.jmeno.focus({preventScroll:true}),350);}
-function chybaOsoby(d,el,msg,pole){let c=d.querySelector('.chyba2');if(!c){c=document.createElement('p');c.className='chyba chyba2';c.setAttribute('role','alert');d.appendChild(c);}
- c.textContent=msg;const smaz=()=>{c.remove();};d.addEventListener('input',smaz,{once:true});d.addEventListener('change',smaz,{once:true});
+function chybaOsoby(d,el,msg,pole){d.querySelectorAll('.chyba2').forEach(x=>x.remove());
  if(el.hidden&&el.dataset&&el.dataset.pole==='rok'){const sl=d.querySelector('.rok-sel');if(sl)el=sl;}
+ // hláška patří hned pod pole, kterého se týká – na konci karty by na mobilu nebyla vidět
+ const c=document.createElement('p');c.className='chyba chyba2';c.id='chyba-osoba';c.setAttribute('role','alert');c.textContent=msg;el.after(c);
+ el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',c.id);
+ const smaz=()=>{c.remove();el.removeAttribute('aria-invalid');if(el.getAttribute('aria-describedby')===c.id)el.removeAttribute('aria-describedby');};d.addEventListener('input',smaz,{once:true});d.addEventListener('change',smaz,{once:true});
  el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});udal('formular:chyba',{krok:1,pole});return false;}
 // Co výzkum nutně potřebuje u první osoby: příjmení, křestní jméno (nebo „neznám“), rok a obec s okresem; s dokladem stačí jméno.
 function krok1ok(){document.querySelectorAll('#osoby .osoba').forEach((d,i)=>{if(i>0&&[...d.querySelectorAll('input[type=text]')].every(x=>!x.value.trim()))d.remove();});
@@ -416,7 +419,7 @@ function krok1ok(){document.querySelectorAll('#osoby .osoba').forEach((d,i)=>{if
  const doklad=soubory.length>0;
  for(const [i,d] of osoby.entries()){const g=p=>d.querySelector(`[data-pole=${p}]`);
   if(!doklad&&!g('jmeno_nezname').checked&&g('jmeno').value.trim().length<2)return chybaOsoby(d,g('jmeno'),'Napište křestní jméno, nebo zaškrtněte „Křestní jméno neznám“.','osoba_jmeno');
-  if(g('prijmeni').value.trim().length<2)return chybaOsoby(d,g('prijmeni'),'Napište prosím příjmení osoby, nebo ji křížkem odeberte.','osoba_prijmeni');
+  if(g('prijmeni').value.trim().length<2)return chybaOsoby(d,g('prijmeni'),document.querySelectorAll('#osoby .osoba').length>1?'Napište prosím příjmení osoby, nebo ji křížkem odeberte.':'Napište prosím příjmení předka.','osoba_prijmeni');
   if(rokZ(g('rok').value).chyba)return chybaOsoby(d,g('rok'),'Rok napište čtyřmi číslicemi, klidně přibližně (např. „asi 1905“).','osoba_rok');
   if(i===0&&!doklad){
    if(rokZ(g('rok').value).prazdny&&!bezRokuOk({rok_nevim:g('rok_nevim').checked,rok:''}))return chybaOsoby(d,g('rok'),'Vyberte rok narození, stačí nejbližší. Nevíte ho? Zaškrtněte „Nevím, ale bylo to před rokem 1910“.','osoba_rok');
