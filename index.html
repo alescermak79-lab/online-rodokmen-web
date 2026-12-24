@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261224b">
+<link rel="stylesheet" href="styl.css?v=20261224c">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -231,19 +231,17 @@
 </div>
 
 <script>
-const VZTAHY=["dědeček (z otcovy strany)","babička (z otcovy strany)","dědeček (z matčiny strany)","babička (z matčiny strany)","pradědeček","prababička","otec","matka","jiný příbuzný"];
 let n=0,soubory=[];
 const ROKY=[];for(let y=1920;y>=1880;y--)ROKY.push(y);
 function syncRok(d){const i=d.querySelector('[data-pole=rok]'),sel=d.querySelector('.rok-sel');if(!i||!sel)return;const v=i.value.trim();if(!v){sel.value='';i.hidden=true;return;}if(/^\d{4}$/.test(v)&&[...sel.options].some(o=>o.value===v)){sel.value=v;i.hidden=true;}else{sel.value='presny';i.hidden=false;}}
-function pridej(vztah,data){n++;const d=document.createElement('div');d.className='osoba';d.innerHTML=`
+function pridej(data){n++;const d=document.createElement('div');d.className='osoba';d.innerHTML=`
 <div><label for="o${n}j">Křestní jméno</label><input id="o${n}j" type="text" name="osoba${n}_jmeno" data-pole="jmeno" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="60">
 <label class="check mini"><input type="checkbox" name="osoba${n}_jmeno_nezname" data-pole="jmeno_nezname" value="ano"><span>Křestní jméno neznám</span></label></div>
 <div><label for="o${n}p">Příjmení <span class="dop">(u žen i rodné)</span></label><input id="o${n}p" type="text" name="osoba${n}_prijmeni" data-pole="prijmeni" autocapitalize="words" enterkeyhint="next" required autocomplete="off" maxlength="60"></div>
-<div><label for="o${n}v">Vztah k vám</label><select id="o${n}v" name="osoba${n}_vztah" data-pole="vztah">${VZTAHY.map(v=>`<option${v===vztah?' selected':''}>${v}</option>`).join('')}</select></div>
-<div><label for="o${n}rs">Rok narození <span class="dop">(nevíte přesně? vyberte nejbližší)</span></label><select class="rok-sel" id="o${n}rs"><option value="">Vyberte rok narození…</option>${ROKY.map(x=>`<option value="${x}">${x}</option>`).join('')}<option value="presny">Jiný rok (napsat)…</option></select>
+<div><label for="o${n}rs">Rok narození <span class="dop">(stačí přibližně)</span></label><select class="rok-sel" id="o${n}rs"><option value="">Vyberte rok narození…</option>${ROKY.map(x=>`<option value="${x}">${x}</option>`).join('')}<option value="presny">Jiný rok (napsat)…</option></select>
 <input id="o${n}r" type="text" name="osoba${n}_rok" data-pole="rok" placeholder="např. 1905" inputmode="numeric" maxlength="20" aria-label="Přesný rok narození" hidden>
-<label class="check mini"><input type="checkbox" name="osoba${n}_rok_nevim" data-pole="rok_nevim" value="ano"><span>Rok nevím</span></label></div>
-<div><label for="o${n}m">Obec narození <span class="dop">(nebo sňatku; okres, pokud víte)</span></label><input id="o${n}m" type="text" name="osoba${n}_misto" data-pole="misto" autocapitalize="words" enterkeyhint="next" placeholder="obec, okres; v Praze čtvrť" maxlength="80"></div>
+<label class="check mini"><input type="checkbox" name="osoba${n}_rok_nevim" data-pole="rok_nevim" value="ano"><span>Nevím, ale bylo to před rokem 1910</span></label></div>
+<div><label for="o${n}m">Obec narození <span class="dop">(nebo sňatku)</span></label><input id="o${n}m" type="text" name="osoba${n}_misto" data-pole="misto" autocapitalize="words" enterkeyhint="next" placeholder="obec, okres; v Praze čtvrť" maxlength="80"></div>
 <div class="rodice" hidden>
 <p class="rodtx">Narození po roce 1910 většinou není v matrikách na internetu. Uveďte prosím rodiče této osoby – hledat budeme přes jejich sňatek.</p>
 <div><label for="o${n}o">Otec <span class="dop">(jméno a příjmení)</span></label><input id="o${n}o" type="text" name="osoba${n}_otec" data-pole="otec" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="120"></div>
@@ -254,7 +252,7 @@ function pridej(vztah,data){n++;const d=document.createElement('div');d.classNam
  if(data){for(const el of d.querySelectorAll('[data-pole]')){if(data[el.dataset.pole]!=null){if(el.type==='checkbox')el.checked=!!data[el.dataset.pole];else el.value=data[el.dataset.pole];}}}
  syncRok(d);
  d.querySelectorAll('.chipsw select').forEach(chipify);
- d.querySelector('.rm').onclick=()=>{d.remove();if(!document.querySelector('#osoby .osoba'))pridej(VZTAHY[4]);uloz();start();document.getElementById('pridat').focus();};document.getElementById('osoby').appendChild(d);}
+ d.querySelector('.rm').onclick=()=>{d.remove();if(!document.querySelector('#osoby .osoba'))pridej();uloz();start();document.getElementById('pridat').focus();};document.getElementById('osoby').appendChild(d);}
 // Předdefinované volby jako klikací čipy; skrytý <select> drží hodnotu pro odeslání i uložený koncept.
 function chipify(sel){const w=document.createElement('div');w.className='chips';w.setAttribute('role','radiogroup');w.setAttribute('aria-labelledby',sel.getAttribute('aria-labelledby'));
  [...sel.options].filter(o=>o.value).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.text;b.dataset.v=o.value;b.setAttribute('role','radio');
@@ -264,8 +262,8 @@ function chipify(sel){const w=document.createElement('div');w.className='chips';
 
 // Rok: z volného textu („asi 1905“, „1905?“, „1. 2. 1930“) vytáhneme čtyřmístný letopočet; jiný neprázdný text je chyba.
 const ROK_MAX=new Date().getFullYear(),HRANICE=1910,HRANICE_RODICE=1930;
-// Pradědeček/prababička dnešních dospělých se skoro vždy narodili před rokem 1910 – s obcí to stačí i bez roku.
-const PRA=/^pra/i;function bezRokuOk(o){return !!o.rok_nevim&&!rokZ(o.rok).rok&&PRA.test(o.vztah||'');}
+// Rok zákazník nezná, ale potvrdil narození před rokem 1910 – s obcí to stačí.
+function bezRokuOk(o){return !!o.rok_nevim&&!rokZ(o.rok).rok;}
 function rokZ(s){s=(s||'').trim();if(!s)return{prazdny:true};const m=s.match(/(1[5-9]\d\d|20\d\d)/);if(!m)return{chyba:true};const r=+m[1];if(r>ROK_MAX)return{chyba:true,budouci:true};return{rok:r};}
 // Máme kde začít? (a) přiložený doklad, (b) osoba narozená do roku 1910 s rokem i obcí,
 // (c) osoba narozená 1911–1930 se jmény obou rodičů a obcí (narození nebo sňatku rodičů) – hledá se přes sňatek rodičů.
@@ -279,7 +277,7 @@ function start(){const box=document.getElementById('start');if(!box)return;let k
   if(txt){if(!ch){ch=document.createElement('p');ch.className='chyba';d.appendChild(ch);}ch.textContent=txt;}else if(ch)ch.remove();
   if(CIZINA.test(m)||CIZINA.test(v('snatek')));
   else if(r.rok&&r.rok<=HRANICE&&m)kotva=true;
-  else if(m&&bezRokuOk({rok_nevim:d.querySelector('[data-pole=rok_nevim]').checked,rok:v('rok'),vztah:v('vztah')}))kotva=true;
+  else if(m&&bezRokuOk({rok_nevim:d.querySelector('[data-pole=rok_nevim]').checked,rok:v('rok')}))kotva=true;
   else if(mlada&&r.rok<=HRANICE_RODICE&&v('otec')&&v('matka')&&(m||v('snatek')))pres=true;
   else if(mlada)mladi++;}
  const doklad=soubory.length>0;const ik=box.querySelector('.ik'),tx=box.querySelector('.tx');const setS=(c,i,h)=>{if(box.dataset.s===c+i+h)return;box.dataset.s=c+i+h;box.classList.remove('ok','ne','neutral');box.classList.add(c);ik.textContent=i;tx.innerHTML=h;};
@@ -301,13 +299,12 @@ const PRAHA_HOLA=/^praha\.?$/i;
 function ciziOsoba(o){return CIZINA.test(o.misto||'')||CIZINA.test(o.snatek||'');}
 const OKRES=/^(okres|okr\.?|kraj|okolí|okoli|oblast)(?!\p{L})/iu;
 // Body jedné osoby (pravidla schválená 17. 12. 2026): jméno 10, příjmení 10, rok přesný 15 / přibližný 8, obec 15 (jen okres/kraj/Praha bez čtvrti 5),
-// otec 10, matka 10, sňatek rodičů 10; „jiný příbuzný“ bez popisu v poznámce −15; narozená po 1925 bez rodičů strop 30.
+// otec 10, matka 10, sňatek rodičů 10; narozená po 1925 bez rodičů strop 30.
 function bodyOsoby(o){if(ciziOsoba(o))return 0;const r=rokZ(o.rok);let s=0;
  if(o.jmeno&&!o.jmeno_nezname)s+=10;if(o.prijmeni)s+=10;
  if(r.rok)s+=ROK_ASI.test(o.rok)?8:15;
  if(o.misto)s+=(PRAHA_HOLA.test(o.misto)||OKRES.test(o.misto))?5:15;
  if(o.otec)s+=10;if(o.matka)s+=10;if(o.snatek)s+=10;
- const pz=document.getElementById('pozn');if(o.vztah===VZTAHY[8]&&((pz&&pz.value)||'').trim().length<10)s-=15;
  if(r.rok&&r.rok>1925&&!o.otec&&!o.matka)s=Math.min(s,30);
  if(r.rok&&r.rok>HRANICE_RODICE)s=Math.min(s,15);
  return Math.max(0,s);}
@@ -365,7 +362,7 @@ function sanceFokus(d,k){const el=d.querySelector(`[data-pole=${k}]`);if(!el)ret
 // Plovoucí ukazatel nesmí zakrýt pole, na kterém je kurzor (desktop, ukazatel je sticky)
 function odkryj(el){const m=document.getElementById('sance');if(!m||getComputedStyle(m).position!=='sticky'||m.contains(el)||!document.getElementById('krok1').contains(el))return;const a=el.getBoundingClientRect(),b=m.getBoundingClientRect();if(a.top<b.bottom+8&&a.bottom>b.top)window.scrollBy({top:a.top-b.bottom-16,behavior:'instant'});}
 document.getElementById('f').addEventListener('focusin',e=>{odkryj(e.target);requestAnimationFrame(()=>odkryj(e.target));});
-document.getElementById('pridat').onclick=()=>{pridej(VZTAHY[4]);uloz();start();document.querySelector('#osoby .osoba:last-child input').focus();};
+document.getElementById('pridat').onclick=()=>{pridej();uloz();start();document.querySelector('#osoby .osoba:last-child input').focus();};
 
 // Rozepsaný formulář si prohlížeč pamatuje (localStorage, jen v tomto zařízení). Fotky ani souhlasy se neukládají.
 const KLIC='rodokmen-podklady',F=document.getElementById('f');
@@ -376,11 +373,11 @@ function smazKoncept(){try{localStorage.removeItem(KLIC)}catch(e){}}
 let koncept=null;try{koncept=JSON.parse(localStorage.getItem(KLIC)||'null');}catch(e){}
 if(koncept&&Array.isArray(koncept.osoby)&&!prazdny(koncept)){
  F.jmeno.value=koncept.jmeno||'';F.email.value=koncept.email||'';F.telefon.value=koncept.telefon||'';F.poznamka.value=koncept.poznamka||'';
- (koncept.osoby.length?koncept.osoby:[{vztah:VZTAHY[4]}]).forEach(o=>pridej(o.vztah,o));
+ (koncept.osoby.length?koncept.osoby:[{}]).forEach(o=>pridej(o));
  document.getElementById('obnoveno').hidden=false;
-}else{pridej(VZTAHY[4]);}
+}else{pridej();}
 start();
-document.getElementById('zacitZnovu').onclick=()=>{smazKoncept();F.reset();document.getElementById('osoby').innerHTML='';n=0;pridej(VZTAHY[4]);document.getElementById('obnoveno').hidden=true;start();F.jmeno.focus();};
+document.getElementById('zacitZnovu').onclick=()=>{smazKoncept();F.reset();document.getElementById('osoby').innerHTML='';n=0;pridej();document.getElementById('obnoveno').hidden=true;start();F.jmeno.focus();};
 F.addEventListener('change',e=>{const sel=e.target;if(!sel.classList||!sel.classList.contains('rok-sel'))return;const d=sel.closest('.osoba'),i=d.querySelector('[data-pole=rok]'),nv=d.querySelector('[data-pole=rok_nevim]');if(sel.value==='presny'){i.hidden=false;i.value='';i.focus();}else{i.hidden=true;i.value=sel.value;if(sel.value&&nv)nv.checked=false;i.dispatchEvent(new Event('input',{bubbles:true}));}});
 F.addEventListener('input',()=>{uloz();start();});F.addEventListener('change',()=>{uloz();start();});
 
@@ -417,7 +414,7 @@ function krok1ok(){document.querySelectorAll('#osoby .osoba').forEach((d,i)=>{if
   if(g('prijmeni').value.trim().length<2)return chybaOsoby(d,g('prijmeni'),'Napište prosím příjmení osoby, nebo ji křížkem odeberte.','osoba_prijmeni');
   if(rokZ(g('rok').value).chyba)return chybaOsoby(d,g('rok'),'Rok napište čtyřmi číslicemi, klidně přibližně (např. „asi 1905“).','osoba_rok');
   if(i===0&&!doklad){
-   if(rokZ(g('rok').value).prazdny&&!bezRokuOk({rok_nevim:g('rok_nevim').checked,rok:'',vztah:g('vztah').value}))return chybaOsoby(d,g('rok'),g('rok_nevim').checked?'Bez roku dokážeme začít jen u pradědečka nebo prababičky (vyberte je ve „Vztah k vám“). U ostatních zkuste odhad, např. „asi 1900“.':'Doplňte rok narození, klidně přibližný (např. „asi 1900“). Nevíte vůbec? Zaškrtněte „Rok nevím“.','osoba_rok');
+   if(rokZ(g('rok').value).prazdny&&!bezRokuOk({rok_nevim:g('rok_nevim').checked,rok:''}))return chybaOsoby(d,g('rok'),'Vyberte rok narození, stačí nejbližší. Nevíte ho? Zaškrtněte „Nevím, ale bylo to před rokem 1910“.','osoba_rok');
    if(g('misto').value.trim().length<2)return chybaOsoby(d,g('misto'),'Doplňte obec narození (nebo sňatku) – bez obce nevíme, kterou matriku otevřít.','osoba_misto');}}
  if(!start()){const b=document.getElementById('start');b.scrollIntoView({behavior:'smooth',block:'center'});b.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:400});udal('formular:chyba',{krok:1,pole:'start'});return false;}
  return true;}

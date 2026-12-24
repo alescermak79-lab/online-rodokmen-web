@@ -287,3 +287,5 @@ footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border
 
 .rok-sel{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .rok-sel+input{margin-top:8px}
+
+.osoba:only-child .rm{display:none}

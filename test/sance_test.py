@@ -6,13 +6,12 @@ def fill(p,d,i=0):
         e=o.locator(f'[data-pole={k}]')
         if k in('jmeno_nezname','rok_nevim'): 
             if v: e.check()
-        elif k=='vztah': e.evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))}",v)
         else:
             if k in('otec','matka','snatek','rok'): e.evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}",v)
             else: e.fill(v)
 CASES=[
  ("Marie 1908 Frýdek",dict(jmeno='Marie',prijmeni='Morysová Nováková',rok='1908',misto='Frýdek'),None,50),
- ("pradědeček rok nevím + obec",dict(jmeno='Jan',prijmeni='Novák',rok_nevim=True,misto='Kolín',vztah='pradědeček'),None,35),
+ ("rok nevím (před 1910) + obec",dict(jmeno='Jan',prijmeni='Novák',rok_nevim=True,misto='Kolín'),None,35),
  ("rok asi + obec",dict(jmeno='Jan',prijmeni='Novák',rok='asi 1900',misto='Kolín'),None,43),
  ("jen okres",dict(jmeno='Jan',prijmeni='Novák',rok='1900',misto='okres Kolín'),None,40),
  ("narozen 1940 bez rodičů",dict(jmeno='Jan',prijmeni='Novák',rok='1940',misto='Kolín'),None,15),
@@ -37,7 +36,7 @@ with sync_playwright() as pw:
     # brzda
     p=ctx.new_page();p.route("**/*",lambda r:r.continue_() if 'localhost' in r.request.url else r.abort())
     p.goto('http://localhost:8765/index.html');p.evaluate("localStorage.clear()");p.reload()
-    fill(p,dict(jmeno='Jan',prijmeni='Novák',rok_nevim=True,misto='Kolín',vztah='pradědeček'))
+    fill(p,dict(jmeno='Jan',prijmeni='Novák',rok_nevim=True,misto='Kolín'))
     p.click('#dal');p.wait_for_timeout(500)
     print('brzda viditelná:',p.is_visible('#brzda'),p.locator('#brzdaSeznam li').all_inner_texts(),'krok2 skryt:',p.locator('#krok2').is_hidden())
     p.locator('#brzda').scroll_into_view_if_needed();p.screenshot(path='/home/claude/brzda.png')
