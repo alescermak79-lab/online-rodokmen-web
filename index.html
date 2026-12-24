@@ -233,7 +233,7 @@
 <script>
 const VZTAHY=["dědeček (z otcovy strany)","babička (z otcovy strany)","dědeček (z matčiny strany)","babička (z matčiny strany)","pradědeček","prababička","otec","matka","jiný příbuzný"];
 let n=0,soubory=[];
-const DEKADY=[];for(let y=1960;y>=1750;y-=10)DEKADY.push(y);
+const DEKADY=[];for(let y=1980;y>=1750;y-=10)DEKADY.push(y);
 function syncRok(d){const i=d.querySelector('[data-pole=rok]'),sel=d.querySelector('.rok-sel');if(!i||!sel)return;const v=i.value.trim();if(!v){sel.value='';i.hidden=true;return;}const m=v.match(/^asi (\d{3})5$/);if(m&&[...sel.options].some(o=>o.value===m[1]+'0')){sel.value=m[1]+'0';i.hidden=true;}else{sel.value='presny';i.hidden=false;}}
 function pridej(vztah,data){n++;const d=document.createElement('div');d.className='osoba';d.innerHTML=`
 <div><label for="o${n}j">Křestní jméno</label><input id="o${n}j" type="text" name="osoba${n}_jmeno" data-pole="jmeno" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="60">
