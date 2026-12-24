@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261224a">
+<link rel="stylesheet" href="styl.css?v=20261224b">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -233,12 +233,15 @@
 <script>
 const VZTAHY=["dědeček (z otcovy strany)","babička (z otcovy strany)","dědeček (z matčiny strany)","babička (z matčiny strany)","pradědeček","prababička","otec","matka","jiný příbuzný"];
 let n=0,soubory=[];
+const DEKADY=[];for(let y=1980;y>=1750;y-=10)DEKADY.push(y);
+function syncRok(d){const i=d.querySelector('[data-pole=rok]'),sel=d.querySelector('.rok-sel');if(!i||!sel)return;const v=i.value.trim();if(!v){sel.value='';i.hidden=true;return;}const m=v.match(/^asi (\d{3})5$/);if(m&&[...sel.options].some(o=>o.value===m[1]+'0')){sel.value=m[1]+'0';i.hidden=true;}else{sel.value='presny';i.hidden=false;}}
 function pridej(vztah,data){n++;const d=document.createElement('div');d.className='osoba';d.innerHTML=`
 <div><label for="o${n}j">Křestní jméno</label><input id="o${n}j" type="text" name="osoba${n}_jmeno" data-pole="jmeno" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="60">
 <label class="check mini"><input type="checkbox" name="osoba${n}_jmeno_nezname" data-pole="jmeno_nezname" value="ano"><span>Křestní jméno neznám</span></label></div>
 <div><label for="o${n}p">Příjmení <span class="dop">(u žen i rodné)</span></label><input id="o${n}p" type="text" name="osoba${n}_prijmeni" data-pole="prijmeni" autocapitalize="words" enterkeyhint="next" required autocomplete="off" maxlength="60"></div>
 <div><label for="o${n}v">Vztah k vám</label><select id="o${n}v" name="osoba${n}_vztah" data-pole="vztah">${VZTAHY.map(v=>`<option${v===vztah?' selected':''}>${v}</option>`).join('')}</select></div>
-<div><label for="o${n}r">Rok narození <span class="dop">(i přibližně)</span></label><input id="o${n}r" type="text" name="osoba${n}_rok" data-pole="rok" placeholder="např. 1905" inputmode="numeric" maxlength="20">
+<div><label for="o${n}rs">Rok narození <span class="dop">(stačí přibližně)</span></label><select class="rok-sel" id="o${n}rs"><option value="">Vyberte desetiletí…</option>${DEKADY.map(x=>`<option value="${x}">${x}–${x+9}</option>`).join('')}<option value="presny">Znám přesný rok</option></select>
+<input id="o${n}r" type="text" name="osoba${n}_rok" data-pole="rok" placeholder="např. 1905" inputmode="numeric" maxlength="20" aria-label="Přesný rok narození" hidden>
 <label class="check mini"><input type="checkbox" name="osoba${n}_rok_nevim" data-pole="rok_nevim" value="ano"><span>Rok nevím</span></label></div>
 <div><label for="o${n}m">Obec narození <span class="dop">(nebo sňatku; okres, pokud víte)</span></label><input id="o${n}m" type="text" name="osoba${n}_misto" data-pole="misto" autocapitalize="words" enterkeyhint="next" placeholder="obec, okres; v Praze čtvrť" maxlength="80"></div>
 <div class="rodice" hidden>
@@ -249,6 +252,7 @@ function pridej(vztah,data){n++;const d=document.createElement('div');d.classNam
 </div>
 <button type="button" class="rm" title="Odebrat osobu" aria-label="Odebrat osobu">×</button>`;
  if(data){for(const el of d.querySelectorAll('[data-pole]')){if(data[el.dataset.pole]!=null){if(el.type==='checkbox')el.checked=!!data[el.dataset.pole];else el.value=data[el.dataset.pole];}}}
+ syncRok(d);
  d.querySelectorAll('.chipsw select').forEach(chipify);
  d.querySelector('.rm').onclick=()=>{d.remove();if(!document.querySelector('#osoby .osoba'))pridej(VZTAHY[4]);uloz();start();document.getElementById('pridat').focus();};document.getElementById('osoby').appendChild(d);}
 // Předdefinované volby jako klikací čipy; skrytý <select> drží hodnotu pro odeslání i uložený koncept.
@@ -355,7 +359,7 @@ function sance(){const box=document.getElementById('sance');if(!box)return;const
   b.textContent=p.t.charAt(0).toUpperCase()+p.t.slice(1)+' ';const z=document.createElement('span');z.textContent='+'+p.z+'\u00a0%';b.appendChild(z);
   b.onclick=()=>sanceAkce(p,o,ted);li.appendChild(b);ul.appendChild(li);});}
  if(box.dataset.posl!==zona){if(box.dataset.posl)udal('formular:sance',{zona,odhad:ted});box.dataset.posl=zona;}}
-function sanceFokus(d,k){const el=d.querySelector(`[data-pole=${k}]`);if(!el)return;const det=el.closest('details');if(det)det.open=true;
+function sanceFokus(d,k){const el=d.querySelector(`[data-pole=${k}]`);if(!el)return;if(k==='rok'&&el.hidden){el.hidden=false;const sl=d.querySelector('.rok-sel');if(sl)sl.value='presny';}const det=el.closest('details');if(det)det.open=true;
  const rod=el.closest('.rodice');if(rod){rod.dataset.otevreno='1';rod.hidden=false;const tx=rod.querySelector('.rodtx');if(tx&&!(((rokZ(d.querySelector('[data-pole=rok]').value).rok)||0)>HRANICE))tx.textContent='Jména rodičů a místo jejich sňatku nám pomohou osobu spolehlivě ztotožnit.';}
  const cil=el.classList.contains('sr')?el.nextElementSibling.querySelector('.chip'):el;cil.scrollIntoView({behavior:'smooth',block:'center'});cil.focus({preventScroll:true});}
 // Plovoucí ukazatel nesmí zakrýt pole, na kterém je kurzor (desktop, ukazatel je sticky)
@@ -377,6 +381,7 @@ if(koncept&&Array.isArray(koncept.osoby)&&!prazdny(koncept)){
 }else{pridej(VZTAHY[4]);}
 start();
 document.getElementById('zacitZnovu').onclick=()=>{smazKoncept();F.reset();document.getElementById('osoby').innerHTML='';n=0;pridej(VZTAHY[4]);document.getElementById('obnoveno').hidden=true;start();F.jmeno.focus();};
+F.addEventListener('change',e=>{const sel=e.target;if(!sel.classList||!sel.classList.contains('rok-sel'))return;const d=sel.closest('.osoba'),i=d.querySelector('[data-pole=rok]'),nv=d.querySelector('[data-pole=rok_nevim]');if(sel.value==='presny'){i.hidden=false;i.value='';i.focus();}else{i.hidden=true;i.value=sel.value?'asi '+(+sel.value+5):'';if(sel.value&&nv)nv.checked=false;i.dispatchEvent(new Event('input',{bubbles:true}));}});
 F.addEventListener('input',()=>{uloz();start();});F.addEventListener('change',()=>{uloz();start();});
 
 // Fotky: zmenšit v prohlížeči, aby se vešly do limitu 10 MB
@@ -400,6 +405,7 @@ function jdi(k,bezHistorie){if(k===2&&!bezHistorie&&K2.hidden)try{history.pushSt
  document.getElementById('objednat').scrollIntoView({behavior:'smooth',block:'start'});udal('formular:krok',{n:k});if(k===2)setTimeout(()=>F.jmeno.focus({preventScroll:true}),350);}
 function chybaOsoby(d,el,msg,pole){let c=d.querySelector('.chyba2');if(!c){c=document.createElement('p');c.className='chyba chyba2';c.setAttribute('role','alert');d.appendChild(c);}
  c.textContent=msg;const smaz=()=>{c.remove();};d.addEventListener('input',smaz,{once:true});d.addEventListener('change',smaz,{once:true});
+ if(el.hidden&&el.dataset&&el.dataset.pole==='rok'){const sl=d.querySelector('.rok-sel');if(sl)el=sl;}
  el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});udal('formular:chyba',{krok:1,pole});return false;}
 // Co výzkum nutně potřebuje u první osoby: příjmení, křestní jméno (nebo „neznám“), rok a obec s okresem; s dokladem stačí jméno.
 function krok1ok(){document.querySelectorAll('#osoby .osoba').forEach((d,i)=>{if(i>0&&[...d.querySelectorAll('input[type=text]')].every(x=>!x.value.trim()))d.remove();});
@@ -512,6 +518,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 window.addEventListener("hashchange",function(){otevri(location.hash);});
 otevri(location.hash);})();
 </script>
-<script src="mereni.js?v=20261217a" defer></script>
+<script src="mereni.js?v=20261224a" defer></script>
 </body>
 </html>

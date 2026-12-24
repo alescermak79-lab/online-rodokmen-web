@@ -284,3 +284,6 @@ footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border
 .hodn-seznam{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .hodn-karta{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .hodn-karta p{margin:6px 0 10px}.hodn-hv{color:#c58a00;font-size:20px;letter-spacing:2px}.hodn-karta cite{font-style:normal;color:var(--muted);font-size:14px}
+
+.rok-sel{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.rok-sel+input{margin-top:8px}
