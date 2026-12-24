@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=20261224c">
+<link rel="stylesheet" href="styl.css?v=20261224d">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Rodokmen online – sestavíme váš rodokmen z matrik">
 <meta property="og:description" content="Dohledáme vaše předky v matrikách ČR a SR. Náhled zdarma, platíte jen za doložené předky.">
@@ -144,17 +144,18 @@
       </ol></details></div>
       <div id="osoby"></div>
       <div class="sance" id="sance" data-zona="red" data-prazdno="1">
-        <div class="sance-hl"><span class="tecka" aria-hidden="true"></span><b id="sanceZona">Začněte tím, co víte</b><span class="pozn">orientační odhad šance, že předky najdeme</span></div>
+        <div class="sance-hl"><span class="cislo" id="sanceCislo" aria-hidden="true"></span><span class="sance-txt"><b id="sanceZona">Začněte tím, co víte</b><span class="pozn">odhad šance, že předky najdeme</span></span></div>
         <div class="sance-pruh" role="meter" aria-label="Odhad šance, že předky najdeme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sancePruh"><i class="ted"></i></div>
         <div class="sance-osa" aria-hidden="true"><span>málo údajů</span><span>slušná šance</span><span>velká šance</span></div>
         <p class="sance-tip" id="sanceTip" aria-live="polite"></p>
+        <p class="sance-nadpis" id="sanceNadpis" hidden>Šanci zvýšíte, když doplníte:</p>
         <ul class="sance-co" id="sanceCo" aria-label="Co vám přidá nejvíc"></ul>
         <input type="hidden" name="sance_odhad" id="sanceOdhad">
       </div>
       <div class="start neutral" id="start" aria-live="polite"><span class="ik">?</span><span class="tx"><b>Začněte jedním předkem:</b> stačí příjmení, rok a obec narození, nebo fotka dokladu. Co nevíte, nechte prázdné.</span></div>
       <div class="unik" id="unik" hidden><span>Víc toho nevíte?</span> <button type="button" class="btn sec" id="poradit">Poraďte mi zdarma, jak údaje zjistit</button></div>
-      <button type="button" class="btn sec" id="pridat">+ Přidat dalšího předka</button>
-      <p class="hint">Každý další předek s rokem a obcí narození je další cesta, kudy můžeme v matrikách začít – třeba rodiče osoby uvedené výše nebo předek z druhé strany rodiny.</p>
+      <button type="button" class="btn sec" id="pridat">+ Přidat další osobu, třeba babičku</button>
+      <p class="hint">Nepovinné. Další osoba je další místo, odkud můžeme začít hledat.</p>
     </fieldset>
     <fieldset class="foto-mala">
       <legend>Máte fotku rodného listu nebo hrobu?</legend>
@@ -248,11 +249,12 @@ function pridej(data){n++;const d=document.createElement('div');d.className='oso
 <div><label for="o${n}k">Matka <span class="dop">(i rodné příjmení)</span></label><input id="o${n}k" type="text" name="osoba${n}_matka" data-pole="matka" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="120"></div>
 <div class="cela"><label for="o${n}s">Kde a kdy se rodiče brali <span class="dop">(i přibližně)</span></label><input id="o${n}s" type="text" name="osoba${n}_snatek_rodicu" data-pole="snatek" placeholder="např. Kolín, asi 1920" autocomplete="off" maxlength="120"></div>
 </div>
+<div class="vztahk"><label for="o${n}z">Kdo to je vůči první osobě?</label><select id="o${n}z" name="osoba${n}_vztah_k_prvni" data-pole="vztah_k_prvni"><option value="">Nepovinné</option>${['manžel nebo manželka','otec nebo matka','syn nebo dcera','sourozenec','jiná větev rodiny'].map(x=>`<option>${x}</option>`).join('')}</select></div>
 <button type="button" class="rm" title="Odebrat osobu" aria-label="Odebrat osobu">×</button>`;
  if(data){for(const el of d.querySelectorAll('[data-pole]')){if(data[el.dataset.pole]!=null){if(el.type==='checkbox')el.checked=!!data[el.dataset.pole];else el.value=data[el.dataset.pole];}}}
  syncRok(d);
  d.querySelectorAll('.chipsw select').forEach(chipify);
- d.querySelector('.rm').onclick=()=>{d.remove();if(!document.querySelector('#osoby .osoba'))pridej();uloz();start();document.getElementById('pridat').focus();};document.getElementById('osoby').appendChild(d);}
+ d.querySelector('.rm').onclick=()=>{d.remove();if(!document.querySelector('#osoby .osoba'))pridej();document.querySelector('#osoby .osoba [data-pole=vztah_k_prvni]').value='';uloz();start();document.getElementById('pridat').focus();};document.getElementById('osoby').appendChild(d);}
 // Předdefinované volby jako klikací čipy; skrytý <select> drží hodnotu pro odeslání i uložený koncept.
 function chipify(sel){const w=document.createElement('div');w.className='chips';w.setAttribute('role','radiogroup');w.setAttribute('aria-labelledby',sel.getAttribute('aria-labelledby'));
  [...sel.options].filter(o=>o.value).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.text;b.dataset.v=o.value;b.setAttribute('role','radio');
@@ -349,8 +351,11 @@ function sance(){const box=document.getElementById('sance');if(!box)return;const
   :'Abychom měli kde začít, doplňte rok a obec narození, nebo přiložte rodný či oddací list nebo fotku hrobu s daty.';}
  else if(!doklad)tip='Výborně, máte vyplněno vše podstatné. Fotka rodného či oddacího listu nebo hrobu s daty by šanci ještě zvýšila.';
  else tip='Máme vše, co potřebujeme. Děkujeme!';
+ document.getElementById('sanceCislo').textContent=prazdno?'':ted+'\u00a0%';
  const tipEl=document.getElementById('sanceTip');if(tipEl.textContent!==tip)tipEl.textContent=tip;
- const ul=document.getElementById('sanceCo'),vyber=ted<80?sanceStav.navrhy:[],podpis=JSON.stringify([bi,doklad,ted,vyber.map(p=>p.k+p.z)]);
+ const ul=document.getElementById('sanceCo'),vyber=ted<80?sanceStav.navrhy:[];
+ document.getElementById('sanceNadpis').hidden=!vyber.length;tipEl.classList.toggle('sr',!!vyber.length&&!(o&&ciziOsoba(o)));
+ const podpis=JSON.stringify([bi,doklad,ted,vyber.map(p=>p.k+p.z)]);
  if(ul.dataset.podpis!==podpis){ul.dataset.podpis=podpis;ul.innerHTML='';
  vyber.forEach((p,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className=(i?'':'top ')+(p.k==='_doklad'?'doklad':'');
   b.textContent=p.t.charAt(0).toUpperCase()+p.t.slice(1)+' ';const z=document.createElement('span');z.textContent='+'+p.z+'\u00a0%';b.appendChild(z);

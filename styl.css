@@ -289,3 +289,22 @@ footer a{display:inline-block;padding:12px 6px;min-height:44px;box-sizing:border
 .rok-sel+input{margin-top:8px}
 
 .osoba:only-child .rm{display:none}
+
+.osoba .vztahk{grid-column:1/-1}.osoba:first-child .vztahk{display:none}
+.sance{border:2px solid var(--z);padding:16px}
+.sance-hl{flex-wrap:nowrap;gap:14px}
+.sance-hl .cislo{font-size:42px;font-weight:700;line-height:1;color:var(--zi);white-space:nowrap}
+.sance-hl .cislo:empty{display:none}
+.sance-txt{display:grid;gap:2px;min-width:0}
+.sance-hl b{font-size:18px;line-height:1.25}
+.sance-hl .pozn{margin-left:0}
+.sance-pruh{height:20px;border-radius:10px}
+.sance-pruh i{border-radius:10px}
+.sance-osa{display:none}
+.sance-nadpis{margin:4px 0 0;font-weight:600;font-size:16px}
+.sance-co{display:grid;gap:8px}
+.sance-co button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:10px;font-size:16px;text-align:left}
+.sance-co button span{font-size:16px;white-space:nowrap;color:var(--acc2)}
+.sance-co button.top span{color:var(--acc)}
+body:not([data-pokus]) #start{display:none}
+@media(min-width:700px){.sance{position:static;box-shadow:none}}
