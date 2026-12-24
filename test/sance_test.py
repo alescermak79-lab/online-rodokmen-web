@@ -8,7 +8,7 @@ def fill(p,d,i=0):
             if v: e.check()
         elif k=='vztah': e.evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))}",v)
         else:
-            if k in('otec','matka','snatek'): e.evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}",v)
+            if k in('otec','matka','snatek','rok'): e.evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}",v)
             else: e.fill(v)
 CASES=[
  ("Marie 1908 Frýdek",dict(jmeno='Marie',prijmeni='Morysová Nováková',rok='1908',misto='Frýdek'),None,50),

@@ -124,6 +124,7 @@
     // Žádné osobní údaje: posíláme jen názvy typů polí, počty a pásma roků.
     var zacal = false, odeslano = false, posledni = "", videno = {}, krokCas = Date.now(), zacatekCas = 0;
     function typPole(el) {
+      if (el && el.classList && el.classList.contains("rok-sel")) return "osoba_rok";
       var n = (el && el.name) || "";
       if (!n) return el && el.id === "fotky" ? "doklad" : (el && el.classList && el.classList.contains("chip") ? "volba" : "");
       return n.replace(/^osoba\d+_/, "osoba_");
