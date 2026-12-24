@@ -4,7 +4,7 @@ BASE="http://localhost:8765/"
 ROOT="/home/claude/online-rodokmen-web"
 res=[]
 def ok(n,c,d=""): res.append((n,bool(c),d)); print(("OK  " if c else "CHYBA"),n,d)
-pages=["index.html","dekujeme.html","ochrana-udaju.html","podminky.html","poukaz.html","nahled.html","ukazka/rodokmen.html"]
+pages=["index.html","dekujeme.html","ochrana-udaju.html","podminky.html","poukaz.html","nahled.html","ukazka/rodokmen.html","rodokmen-cena.html","sestaveni-rodokmenu.html","hledani-predku.html","jednoduchy-rodokmen.html","genealog.html"]
 with sync_playwright() as p:
     b=p.chromium.launch()
     for nazev,ctxargs in [("mobil",p.devices["iPhone 13"]),("desktop",{"viewport":{"width":1366,"height":850}})]:
